@@ -1,0 +1,34 @@
+MAREA — SITIO MULTIPÁGINA CON IMÁGENES
+
+IMPORTANTE:
+1. Descomprime este ZIP completo.
+2. No separes los archivos HTML de la carpeta "assets".
+3. Sube index.html y todos los demás HTML junto con la carpeta assets al mismo directorio del sitio.
+4. La estructura debe quedar así:
+
+   index.html
+   experiencias.html
+   psicologia.html
+   bu.html
+   agenda.html
+   reservas.html
+   bonos.html
+   ubicacion.html
+   esencia.html
+   club-lectura.html
+   historias.html
+   fundadora.html
+   assets/
+      bu-mascota.jpg
+      logo-marea-original.jpg
+      logo-marea-baby-gym.webp
+      espacio-baby-gym.webp
+
+Para probarlo localmente, abre index.html después de extraer el ZIP.
+No abras un HTML suelto desde dentro del ZIP: así las rutas de las imágenes no estarán disponibles.
+
+Imágenes aportadas por MAREA:
+- BU oficial
+- Logo original MAREA
+- Logo MAREA Baby Gym
+- Fotografía del espacio Baby Gym

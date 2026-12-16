@@ -205,6 +205,49 @@ section{padding:88px 0}
 body[data-page="ubicacion"] main>section:not(#ubicacion){display:none}
 body[data-page="ubicacion"] .trust-strip{display:none}
 
+
+/* Fotografías y artes oficiales compartidos por MAREA */
+.bu-avatar{overflow:hidden;background:#FCF4EC;border:1px solid #80604F;color:transparent;font-size:0}.bu-avatar img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.bu-avatar img{display:none}
+.bu-art{background:#FCF4EC url('assets/bu-mascota.jpg') center 46%/contain no-repeat}
+.bu-art .bu-avatar{display:none}
+.bu-art small{background:#FCF4EC;padding:6px 10px;border-radius:4px}
+.hero-visual img{object-fit:cover;object-position:center 52%}
+.brand-logo-paper{display:block;width:min(220px,70%);height:auto;margin:0 auto 18px;border-radius:3px}
+.babygym-brand{display:block;width:min(260px,80%);height:auto;margin:20px auto;border-radius:4px}
+.hero-visual{background:#FCF4EC}
+
+
+.bu-avatar img{display:block!important;width:100%;height:100%;object-fit:contain;object-position:center}
+.bu-art{background:#FCF4EC!important}
+.bu-art .bu-portrait{display:block!important;width:min(260px,90%);height:245px;object-fit:contain;object-position:center;margin:auto}
+.brand-logo-paper{width:150px;max-width:100%;height:auto;object-fit:contain;background:#FCF4EC;padding:4px;margin:0 0 16px}
+.babygym-brand{width:min(300px,85%);height:auto;max-height:260px;object-fit:contain;background:#FCF4EC;padding:8px}
+.hero-visual img{display:block!important;width:100%;height:540px;object-fit:cover;object-position:center 52%}
+@media(max-width:900px){.hero-visual img{height:430px}}
+@media(max-width:600px){.hero-visual img{height:350px}}
+
+
+.gift-section{padding:88px 0;background:#fff}
+.gift-designs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+.gift-design{padding:0;text-align:left;border:1px solid #e5ddd4;background:#fff;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s;color:var(--ink);min-width:0}
+.gift-design:hover{transform:translateY(-4px);box-shadow:0 16px 35px #4a3b2a14}
+.gift-design.selected{border:2px solid #82998A;box-shadow:0 0 0 3px #B9DCC833}
+.gift-design-image{display:block;width:100%;aspect-ratio:3/2;background:#FCF4EC;overflow:hidden}
+.gift-design-image img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#FCF4EC}
+.gift-design-caption{display:flex;flex-direction:column;gap:4px;padding:15px 17px 17px}
+.gift-design-caption strong{font-family:var(--serif);font-size:19px;font-weight:500;color:#80604F}
+.gift-design-caption small{font-size:11px;color:#766a61}
+.gift-design-caption em{font-style:normal;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#82998A;font-weight:700;margin-top:7px}
+.gift-design:not(.selected) .gift-design-caption em{color:#8c8178}
+.gift-order{margin:42px auto 0;max-width:900px;padding:34px;border:1px solid #e9e2dc;background:#FCF4EC;display:grid;grid-template-columns:.8fr 1.2fr;gap:32px;align-items:start}
+.gift-order-intro h3{font-family:var(--serif);font-size:32px;color:#80604F;font-weight:400;margin:10px 0}
+.gift-order-intro p{font-size:13px;color:#6F625B}
+.gift-form-note{grid-column:1/-1;font-size:10px;color:#81766d;margin:0}
+.gift-order .voucher-form{margin:0}
+@media(max-width:850px){.gift-designs{grid-template-columns:1fr 1fr}.gift-order{grid-template-columns:1fr}}
+@media(max-width:560px){.gift-designs{grid-template-columns:1fr}.gift-design-image{aspect-ratio:3/2}.gift-order{padding:23px 18px}.gift-design-caption strong{font-size:18px}}
+
 </style>
 </head>
 <body data-page="ubicacion">
@@ -228,10 +271,10 @@ body[data-page="ubicacion"] .trust-strip{display:none}
    <p class="hero-copy">Un espacio de movimiento, exploración y conexión para bebés. Una tribu para las mamás que creen que la maternidad no debería vivirse sola.</p>
    <div class="hero-buttons"><a class="btn primary" href="experiencias.html" target="_blank" rel="noopener">Descubrir experiencias <span>↗</span></a><a class="btn sage" href="reservas.html" target="_blank" rel="noopener">Quiero reservar</a></div>
    <div class="hero-note">Para bebés de 6 meses a 3 años y sus familias · Palmira, Colombia</div>
-   <div class="bu-welcome"><div class="bu-avatar" aria-label="Espacio reservado para la mascota BU">BU</div><div><strong>¡Hola! Soy BU, tu compañero explorador.</strong><p>Estoy aquí para darte la bienvenida y acompañarte a descubrir MAREA.</p></div></div>
+   <div class="bu-welcome"><div class="bu-avatar" role="img" aria-label="BU, mascota oficial de MAREA"><img src="assets/bu-mascota.jpg" alt="BU, mascota oficial de MAREA"></div><div><strong>¡Hola! Soy BU, tu compañero explorador.</strong><p>Estoy aquí para darte la bienvenida y acompañarte a descubrir MAREA.</p></div></div>
   </div>
   <div class="hero-visual">
-   <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=1200&q=85" alt="Momento de juego y conexión entre mamá y bebé">
+   <img src="assets/espacio-baby-gym.webp" alt="Momento de juego y conexión entre mamá y bebé">
    <div class="image-tag"><strong>Un lugar para ser.</strong><span>Juego libre, vínculos y pequeños grandes descubrimientos.</span></div>
   </div>
  </div>
@@ -252,16 +295,16 @@ body[data-page="ubicacion"] .trust-strip{display:none}
    <div class="benefit"><div class="benefit-icon">♡</div><h3>Vínculo</h3><p>Momentos compartidos que fortalecen la conexión entre bebés y cuidadores.</p></div>
    <div class="benefit"><div class="benefit-icon">◎</div><h3>Comunidad</h3><p>Un espacio seguro para conversar, compartir y sentirnos acompañadas.</p></div>
   </div>
-  <div class="bu-welcome" style="margin:34px auto 0;max-width:560px"><div class="bu-avatar">BU</div><div><strong>BU te invita a explorar.</strong><p>En cada experiencia encontrarás nuevas oportunidades para jugar, descubrir y compartir.</p></div></div>
+  <div class="bu-welcome" style="margin:34px auto 0;max-width:560px"><div class="bu-avatar" role="img" aria-label="BU, mascota oficial de MAREA"><img src="assets/bu-mascota.jpg" alt="BU, mascota oficial de MAREA"></div><div><strong>BU te invita a explorar.</strong><p>En cada experiencia encontrarás nuevas oportunidades para jugar, descubrir y compartir.</p></div></div>
  </div>
 </section>
 
 <section id="experiencias">
  <div class="wrap">
-  <div class="section-head"><div class="eyebrow">Explora MAREA</div><h2>Experiencias para <em>cada momento.</em></h2><p>Elige una experiencia para conocer qué hacemos y encontrar la que mejor acompaña a tu familia.</p></div>
+  <div class="section-head"><img class="babygym-brand" src="assets/logo-marea-baby-gym.webp" alt="Logo MAREA Baby Gym"><div class="eyebrow">Explora MAREA</div><h2>Experiencias para <em>cada momento.</em></h2><p>Elige una experiencia para conocer qué hacemos y encontrar la que mejor acompaña a tu familia.</p></div>
   <div class="experience-grid">
    <article class="exp-card" data-exp="gym" tabindex="0" role="button" aria-label="Ver Baby Gym">
-    <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=900&q=85" alt="Bebé jugando y explorando">
+    <img src="assets/espacio-baby-gym.webp" alt="Bebé jugando y explorando">
     <div class="exp-body"><div class="eyebrow">Movimiento y desarrollo</div><h3>Baby Gym Montessori</h3><p>Para bebés de 6 meses a 3 años: movimiento, exploración y desarrollo a través del juego.</p><span class="exp-link">Conocer la experiencia ↗</span></div>
    </article>
    <article class="exp-card" data-exp="workshops" tabindex="0" role="button" aria-label="Ver talleres">
@@ -316,7 +359,7 @@ body[data-page="ubicacion"] .trust-strip{display:none}
  <div class="wrap">
   <div class="section-head"><div class="eyebrow">Un integrante especial de nuestra tribu</div><h2>¡Hola! Soy <em>BU.</em></h2><p>Tu compañero explorador, anfitrión y guía para descubrir todo lo que sucede en MAREA.</p></div>
   <div class="bu-profile">
-   <div class="bu-art"><div class="bu-avatar">BU</div><small>ESPACIO RESERVADO PARA INSERTAR LA ILUSTRACIÓN OFICIAL DE BU. No se ha sustituido ni reinterpretado su diseño.</small></div>
+   <div class="bu-art"><img class="bu-portrait" src="assets/bu-mascota.jpg" alt="BU, mascota oficial de MAREA"><small>BU, nuestro compañero explorador.</small></div>
    <div><div class="eyebrow">Conoce a nuestro compañero</div><h2>Pequeñas aventuras, grandes descubrimientos.</h2><p>Soy curioso, cariñoso y me encanta explorar. En MAREA te acompaño a descubrir nuevas experiencias, conocer nuestros espacios y encontrar respuestas a tus preguntas.</p><p>Me encontrarás en Baby Gym, en la agenda, en los recorridos por la página y siempre que necesites una pequeña orientación.</p><button class="btn primary" type="button" onclick="openBuChat()">Pregúntale a BU ↗</button></div>
   </div>
  </div>
@@ -344,7 +387,7 @@ body[data-page="ubicacion"] .trust-strip{display:none}
  <div class="wrap">
   <div class="section-head"><div class="eyebrow">Próximos encuentros</div><h2>La agenda de <em>nuestra tribu.</em></h2><p>Encuentra aquí los eventos y talleres especiales. Escríbenos para conocer fechas, cupos y detalles de la programación vigente.</p></div>
   <div class="events-grid">
-   <article class="event-card"><img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=850&q=85" alt="Bebés disfrutando una actividad"><div class="event-info"><div class="event-date">Experiencia especial</div><h3>Baby Gym & experiencias</h3><p>Encuentros de juego y movimiento con propuestas diferentes para compartir con tu bebé.</p><a class="btn sage small" href="https://wa.me/573156689856?text=Hola%20MAREA%2C%20quiero%20conocer%20las%20fechas%20de%20Baby%20Gym." target="_blank" rel="noopener">Consultar fechas ↗</a></div></article>
+   <article class="event-card"><img src="assets/espacio-baby-gym.webp" alt="Bebés disfrutando una actividad"><div class="event-info"><div class="event-date">Experiencia especial</div><h3>Baby Gym & experiencias</h3><p>Encuentros de juego y movimiento con propuestas diferentes para compartir con tu bebé.</p><a class="btn sage small" href="https://wa.me/573156689856?text=Hola%20MAREA%2C%20quiero%20conocer%20las%20fechas%20de%20Baby%20Gym." target="_blank" rel="noopener">Consultar fechas ↗</a></div></article>
    <article class="event-card"><img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=850&q=85" alt="Familia en un encuentro especial"><div class="event-info"><div class="event-date">Talleres y encuentros</div><h3>Próximamente en MAREA</h3><p>Actividades creativas, encuentros para mamás y eventos para vivir la maternidad en tribu.</p><a class="btn sage small" href="https://wa.me/573156689856?text=Hola%20MAREA%2C%20quiero%20recibir%20la%20agenda%20de%20eventos." target="_blank" rel="noopener">Ver agenda ↗</a></div></article>
   </div>
  </div>
@@ -372,20 +415,46 @@ body[data-page="ubicacion"] .trust-strip{display:none}
  </div>
 </section>
 
-<section id="bono">
- <div class="wrap voucher">
-  <div class="voucher-art"><div class="voucher-inner"><div class="brand-name">MAREA</div><div class="eyebrow">Un regalo para compartir</div><h3>Un momento para ti.</h3><p>Una experiencia de juego, conexión y tribu para una mamá y su bebé.</p><div style="font-size:10px;letter-spacing:.2em;color:#9E8E82;margin-top:15px">BONO DE REGALO</div></div></div>
-  <div class="voucher-copy"><div class="eyebrow">Regala MAREA</div><h2>Hay regalos que se convierten en recuerdos.</h2><p>Regálale a esa mamá especial un espacio para ella y su bebé. Elige el bono y envíanos los datos para preparar una opción personalizada.</p>
+
+<section id="bono" class="gift-section">
+ <div class="wrap">
+  <div class="section-head">
+   <div class="eyebrow">Regala MAREA</div>
+   <h2>Un regalo que se convierte en recuerdo.</h2>
+   <p>Elige la presentación que más te guste. Cada bono se prepara con el mismo cuidado y lleva una experiencia especial de MAREA.</p>
+  </div>
+  <div class="gift-designs" role="group" aria-label="Escoge el diseño de tu bono de regalo">
+   <button class="gift-design selected" type="button" data-design="Sello MAREA" aria-pressed="true">
+    <span class="gift-design-image"><img src="assets/bono-diseno-sello.webp" alt="Bono MAREA marfil con cinta verde salvia y sello de cera"></span>
+    <span class="gift-design-caption"><strong>01 · Sello MAREA</strong><small>Clásico y sofisticado</small><em>Diseño seleccionado</em></span>
+   </button>
+   <button class="gift-design" type="button" data-design="Naturaleza" aria-pressed="false">
+    <span class="gift-design-image"><img src="assets/bono-diseno-naturaleza.webp" alt="Bono MAREA artesanal con hojas, cordón y etiqueta de BU"></span>
+    <span class="gift-design-caption"><strong>02 · Naturaleza</strong><small>Orgánico y delicado</small><em>Elegir este diseño</em></span>
+   </button>
+   <button class="gift-design" type="button" data-design="Un momento para ti" aria-pressed="false">
+    <span class="gift-design-image"><img src="assets/bono-diseno-momento.webp" alt="Bono MAREA de papel texturizado con cinta beige y flores blancas"></span>
+    <span class="gift-design-caption"><strong>03 · Un momento para ti</strong><small>Cálido y especial</small><em>Elegir este diseño</em></span>
+   </button>
+  </div>
+  <div class="gift-order">
+   <div class="gift-order-intro">
+    <div class="eyebrow">Personaliza tu regalo</div>
+    <h3>Hazlo aún más especial.</h3>
+    <p>Cuéntanos para quién es y qué experiencia quieres regalar. Prepararemos el bono con el diseño que elegiste.</p>
+   </div>
    <form class="voucher-form" id="voucherForm">
-    <div class="field full"><label for="voucherType">Elige tu bono</label><select id="voucherType"><option>Una experiencia Baby Gym</option><option>Bono para una experiencia especial</option><option>Valor personalizado (consultar)</option></select></div>
+    <div class="field full"><label for="voucherType">Experiencia que deseas regalar</label><select id="voucherType"><option>Una experiencia Baby Gym</option><option>Un taller o evento MAREA</option><option>Una experiencia para mamá</option><option>Una consulta psicológica individual</option><option>Terapia de pareja</option><option>Orientación familiar</option><option>Valor personalizado (consultar)</option></select></div>
     <div class="field"><label for="giftFrom">De parte de</label><input id="giftFrom" placeholder="Tu nombre" required></div>
-    <div class="field"><label for="giftTo">Para</label><input id="giftTo" placeholder="Nombre de la mamá" required></div>
-    <div class="field full"><label for="giftMessage">Dedicatoria (opcional)</label><input id="giftMessage" placeholder="Un mensaje especial"></div>
+    <div class="field"><label for="giftTo">Para</label><input id="giftTo" placeholder="Nombre de quien recibe" required></div>
+    <div class="field full"><label for="giftMessage">Dedicatoria (opcional)</label><textarea id="giftMessage" rows="3" placeholder="Escribe un mensaje especial"></textarea></div>
     <button class="btn primary" type="submit">Quiero regalar MAREA ↗</button>
+    <p class="gift-form-note">La solicitud se enviará por WhatsApp para confirmar el valor, el pago y la entrega del bono.</p>
    </form>
   </div>
  </div>
 </section>
+
 
 <section id="ubicacion">
  <div class="wrap location-grid">
@@ -398,7 +467,7 @@ body[data-page="ubicacion"] .trust-strip{display:none}
 <footer class="footer">
  <div class="wrap">
   <div class="footer-grid">
-   <div><a class="brand" href="index.html" target="_blank" rel="noopener"><span class="brand-mark">〰</span><span><span class="brand-name">MAREA</span><small>JUEGO · DESARROLLO · TRIBU</small></span></a><p style="max-width:280px">Un espacio para bebés. Una tribu para mamás. Porque la maternidad no debería vivirse sola.</p></div>
+   <div><img class="brand-logo-paper" src="assets/logo-marea-original.jpg" alt="Logo original de MAREA sobre papel texturizado"><a class="brand" href="index.html" target="_blank" rel="noopener"><span class="brand-mark">〰</span><span><span class="brand-name">MAREA</span><small>JUEGO · DESARROLLO · TRIBU</small></span></a><p style="max-width:280px">Un espacio para bebés. Una tribu para mamás. Porque la maternidad no debería vivirse sola.</p></div>
    <div><h4>Explora</h4><div class="footer-links"><a href="experiencias.html" target="_blank" rel="noopener">Experiencias</a><a href="psicologia.html" target="_blank" rel="noopener">Psicología</a><a href="club-lectura.html" target="_blank" rel="noopener">Club de lectura</a><a href="bu.html" target="_blank" rel="noopener">Conoce a BU</a><a href="agenda.html" target="_blank" rel="noopener">Agenda de eventos</a><a href="bonos.html" target="_blank" rel="noopener">Bonos de regalo</a><a href="reservas.html" target="_blank" rel="noopener">Reservas</a></div></div>
    <div><h4>Conversemos</h4><div class="footer-links"><a href="https://wa.me/573156689856" target="_blank" rel="noopener">WhatsApp · 315 668 9856</a><a href="https://www.instagram.com/marea.tribu/" target="_blank" rel="noopener">Instagram · @marea.tribu</a><a href="ubicacion.html" target="_blank" rel="noopener">Palmira, Valle del Cauca</a></div></div>
   </div>
@@ -408,9 +477,9 @@ body[data-page="ubicacion"] .trust-strip{display:none}
 <a class="whatsapp-float" href="https://wa.me/573156689856?text=Hola%20MAREA%2C%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener" aria-label="Escribir a MAREA por WhatsApp">✆</a>
 
 
-<button class="bu-guide" type="button" onclick="openBuChat()" aria-label="Preguntarle a BU"><span class="bu-avatar">BU</span><span>¿Hablamos? Soy BU</span></button>
+<button class="bu-guide" type="button" onclick="openBuChat()" aria-label="Preguntarle a BU"><span class="bu-avatar" role="img" aria-label="BU, mascota oficial de MAREA"><img src="assets/bu-mascota.jpg" alt="BU, mascota oficial de MAREA"></span><span>¿Hablamos? Soy BU</span></button>
 <div class="bu-chat" id="buChat" role="dialog" aria-label="Asistente de MAREA, BU">
- <div class="bu-chat-head"><span class="bu-avatar">BU</span><div><strong>Pregúntale a BU</strong><small>Guía de MAREA · Respuestas informativas</small></div><button class="bu-chat-close" onclick="closeBuChat()" aria-label="Cerrar">×</button></div>
+ <div class="bu-chat-head"><span class="bu-avatar" role="img" aria-label="BU, mascota oficial de MAREA"><img src="assets/bu-mascota.jpg" alt="BU, mascota oficial de MAREA"></span><div><strong>Pregúntale a BU</strong><small>Guía de MAREA · Respuestas informativas</small></div><button class="bu-chat-close" onclick="closeBuChat()" aria-label="Cerrar">×</button></div>
  <div class="bu-chat-body" id="buChatBody"><div class="bu-msg">¡Hola! Soy BU. 🐻 Puedo orientarte sobre Baby Gym, edades, reservas, agenda y cómo llegar. ¿Qué te gustaría descubrir?</div><div class="bu-quick"><button onclick="askBu('¿Desde qué edad pueden asistir?')">Edades</button><button onclick="askBu('¿Cómo reservo?')">Reservas</button><button onclick="askBu('¿Qué actividades tienen?')">Actividades</button><button onclick="askBu('¿Dónde están ubicados?')">Ubicación</button></div></div>
  <form class="bu-chat-input" id="buChatForm"><input id="buQuestion" placeholder="Escribe tu pregunta..." autocomplete="off" aria-label="Escribe tu pregunta"><button type="submit">Enviar</button></form>
 </div>
@@ -481,13 +550,25 @@ document.getElementById('bookingForm').addEventListener('submit',e=>{
  document.getElementById('bookingResult').textContent='Se abrirá WhatsApp con tu solicitud lista para enviar. La reserva queda pendiente de confirmación.';
  window.open(WA_URL(msg),'_blank','noopener');
 });
+let selectedGiftDesign='Sello MAREA';
+document.querySelectorAll('.gift-design').forEach(card=>{
+ card.addEventListener('click',()=>{
+  document.querySelectorAll('.gift-design').forEach(item=>{
+   item.classList.remove('selected');item.setAttribute('aria-pressed','false');
+   const label=item.querySelector('.gift-design-caption em');if(label)label.textContent='Elegir este diseño';
+  });
+  card.classList.add('selected');card.setAttribute('aria-pressed','true');
+  const label=card.querySelector('.gift-design-caption em');if(label)label.textContent='Diseño seleccionado';
+  selectedGiftDesign=card.dataset.design;
+ });
+});
 document.getElementById('voucherForm').addEventListener('submit',e=>{
  e.preventDefault();
  const type=document.getElementById('voucherType').value;
  const from=document.getElementById('giftFrom').value.trim();
  const to=document.getElementById('giftTo').value.trim();
  const dedication=document.getElementById('giftMessage').value.trim()||'Sin dedicatoria por ahora';
- const msg=`Hola MAREA 🤎 Quiero comprar un bono de regalo.\n\nTipo de bono: ${type}\nDe parte de: ${from}\nPara: ${to}\nDedicatoria: ${dedication}\n\nCuéntame cómo puedo realizar el pago y recibir el bono.`;
+ const msg=`Hola MAREA 🤎 Quiero solicitar un bono de regalo.\n\nDiseño elegido: ${selectedGiftDesign}\nExperiencia: ${type}\nDe parte de: ${from}\nPara: ${to}\nDedicatoria: ${dedication}\n\nCuéntame el valor, las opciones de pago y entrega del bono.`;
  window.open(WA_URL(msg),'_blank','noopener');
 });
 document.getElementById('modalClose').addEventListener('click',()=>document.getElementById('modalBackdrop').classList.remove('show'));
