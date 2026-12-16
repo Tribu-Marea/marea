@@ -1,34 +1,25 @@
-MAREA — SITIO MULTIPÁGINA CON IMÁGENES
+MAREA — VERSIÓN INTEGRAL DE TRABAJO
 
-IMPORTANTE:
-1. Descomprime este ZIP completo.
-2. No separes los archivos HTML de la carpeta "assets".
-3. Sube index.html y todos los demás HTML junto con la carpeta assets al mismo directorio del sitio.
-4. La estructura debe quedar así:
+Esta es la nueva base de trabajo de MAREA, derivada del ZIP anterior con imágenes oficiales.
 
-   index.html
-   experiencias.html
-   psicologia.html
-   bu.html
-   agenda.html
-   reservas.html
-   bonos.html
-   ubicacion.html
-   esencia.html
-   club-lectura.html
-   historias.html
-   fundadora.html
-   assets/
-      bu-mascota.jpg
-      logo-marea-original.jpg
-      logo-marea-baby-gym.webp
-      espacio-baby-gym.webp
+Contenido: 12 páginas HTML y carpeta assets con mascota BU, logos y fotografía del espacio.
 
-Para probarlo localmente, abre index.html después de extraer el ZIP.
-No abras un HTML suelto desde dentro del ZIP: así las rutas de las imágenes no estarán disponibles.
+Cambios incorporados en esta revisión:
+- Navegación interna en la misma pestaña (el botón Atrás del navegador permite regresar).
+- Textos secundarios en café oscuro y hover/selección en verde MAREA.
+- Títulos de sección con mayor peso tipográfico.
+- Favicon con el logo original de MAREA.
+- Imágenes y tarjetas con bordes redondeados; composición de BU integrada visualmente.
+- Iconografía de esencia armonizada.
+- Mapa integrado con la dirección: Calle 3 # 28 - 131, Conjunto Residencial Venecia, Palmira.
+- Botón flotante de WhatsApp más visible.
+- Tres diseños aprobados de bonos de regalo incluidos en la sección Bonos.
+- Formulario de reserva ampliado con datos de adulto y bebé, aceptación obligatoria del reglamento y privacidad, y autorización de imagen opcional.
 
-Imágenes aportadas por MAREA:
-- BU oficial
-- Logo original MAREA
-- Logo MAREA Baby Gym
-- Fotografía del espacio Baby Gym
+IMPORTANTE SOBRE AIRTABLE:
+El formulario prepara la solicitud para WhatsApp. La conexión real y automática con Airtable NO está activa en este ZIP. Para activarla se requiere crear la base, configurar un backend o automatización segura y guardar allí los registros. No se debe poner una API key/token de Airtable dentro del HTML público.
+
+IMPORTANTE SOBRE DATOS PERSONALES:
+Antes de publicar el formulario y recibir datos reales, completar la política de privacidad y autorización para datos de menores, y revisar los textos con asesoría jurídica colombiana. La autorización de imagen es independiente y opcional. Los datos de psicología deben permanecer en un sistema separado.
+
+Para probar: descomprime todo y abre index.html. Mantén la carpeta assets junto a los HTML.
