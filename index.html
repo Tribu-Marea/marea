@@ -5,8 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/jpeg" href="assets/logo-marea-original.jpg">
-<title>MAREA | Inicio</title>
-<meta name="description" content="Un espacio de juego, movimiento y comunidad para bebés y mamás en Palmira, Valle del Cauca.">
+<title>MAREA | Baby Gym Montessori, Juego y Tribu en Palmira</title>
+<meta name="description" content="MAREA en Palmira, Valle del Cauca: Baby Gym Montessori para bebés de 6 meses a 3 años, talleres, tribu de mamás y acompañamiento psicológico.">
+<meta property="og:title" content="MAREA | Baby Gym y Tribu en Palmira">
+<meta property="og:description" content="Espacio de juego, movimiento y desarrollo para bebés y comunidad para mamás en Palmira, Valle del Cauca.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tribu-marea.github.io/marea/index.html">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "MAREA",
+  "alternateName": "MAREA Baby Gym",
+  "description": "Espacio de movimiento, exploración y juego Montessori para bebés de 6 meses a 3 años y tribu de mamás en Palmira, Valle del Cauca.",
+  "url": "https://tribu-marea.github.io/marea/index.html",
+  "telephone": "+57-315-668-9856",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Calle 3 # 28 - 131, Conjunto Residencial Venecia",
+    "addressLocality": "Palmira",
+    "addressRegion": "Valle del Cauca",
+    "addressCountry": "CO"
+  },
+  "sameAs": [
+    "https://www.instagram.com/marea.tribu/"
+  ]
+}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
@@ -30,7 +57,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);backdro
 .brand-mark{width:35px;height:35px;border:1px solid #889189;border-radius:50%;display:grid;place-items:center;color:#889189;font-size:20px}
 .brand-name{font-family:var(--serif);font-size:26px;letter-spacing:.12em;color:#8C7765;line-height:1}
 .brand small{display:block;font-size:8px;letter-spacing:.23em;color:#889189;text-align:center;margin-top:4px}
-.navlinks{display:flex;align-items:center;gap:24px;font-size:12px;color:#625d57}
+.navlinks{display:flex;align-items:center;gap:22px;font-size:12px;color:#625d57}
 .navlinks a:hover{color:var(--taupe)}
 .nav-actions{display:flex;align-items:center;gap:10px}
 .menu-toggle{display:none;border:1px solid var(--line);background:white;border-radius:50%;width:42px;height:42px}
@@ -156,9 +183,9 @@ section{padding:88px 0}
  .copyright{display:block;line-height:2}.nav{height:68px}.brand-name{font-size:23px}
 }
 
-/* BU: mascot integration — replace the BU monogram placeholders with the approved mascot artwork */
+/* BU: mascot integration */
 .bu-pill{display:inline-flex;align-items:center;gap:10px;border:1px solid #e7e9e6;border-radius:999px;padding:7px 14px 7px 7px;background:#fff;color:var(--ink);font-size:11px;font-weight:700}
-.bu-avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#e9eeeb;border:1px solid var(--sage);color:var(--sage-dark);font-family:var(--serif);font-size:18px;font-weight:600;flex:none}
+.bu-avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#e9eeeb;border:1px solid var(--sage);color:var(--sage-dark);font-family:var(--serif);font-size:18px;font-weight:600;flex:none;overflow:hidden}
 .bu-welcome{display:flex;align-items:center;gap:18px;margin-top:28px;padding:16px 18px;border:1px solid #e8ebe8;background:#fff;max-width:440px}
 .bu-welcome .bu-avatar{width:62px;height:62px;font-size:24px}
 .bu-welcome strong{display:block;font-size:13px;color:var(--taupe)}
@@ -167,12 +194,11 @@ section{padding:88px 0}
 .bu-guide .bu-avatar{width:42px;height:42px}
 .bu-section{background:#fff}
 .bu-profile{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center;border:1px solid var(--line);padding:38px}
-.bu-art{min-height:300px;border:1px dashed #b9c3bd;background:#FCF4EC;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px}
-.bu-art .bu-avatar{width:112px;height:112px;font-size:42px}
+.bu-art{min-height:300px;border:1px dashed #b9c3bd;background:#FCF4EC;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px;position:relative}
 .bu-art small{display:block;margin-top:14px;color:var(--muted);font-size:10px;max-width:220px}
 .bu-profile h2,.editorial-copy h2{font-family:var(--serif);font-size:clamp(34px,4vw,48px);color:var(--taupe);margin:12px 0}
 .bu-profile p,.editorial-copy p{color:var(--muted);font-size:13px}
-.bu-chat{position:fixed;right:22px;bottom:162px;width:min(360px,calc(100vw - 32px));max-height: min(570px,72vh);z-index:60;background:#fff;border:1px solid #e3e7e4;box-shadow:0 18px 60px #00000024;display:none;flex-direction:column}
+.bu-chat{position:fixed;right:22px;bottom:162px;width:min(360px,calc(100vw - 32px));max-height:min(570px,72vh);z-index:60;background:#fff;border:1px solid #e3e7e4;box-shadow:0 18px 60px #00000024;display:none;flex-direction:column}
 .bu-chat.open{display:flex}
 .bu-chat-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
 .bu-chat-head .bu-avatar{width:40px;height:40px}
@@ -195,54 +221,39 @@ section{padding:88px 0}
 .story-card p{font-family:var(--serif);font-size:19px;color:var(--taupe);margin:0 0 12px}
 .story-card small{font-size:10px;color:var(--muted)}
 .extra-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.extra-card{border:1px solid var(--line);padding:24px}
+.extra-card{border:1px solid var(--line);padding:24px;display:flex;flex-direction:column}
 .extra-card h3{font-family:var(--serif);font-size:23px;color:var(--taupe);margin:8px 0}
 .extra-card p{font-size:12px;color:var(--muted)}
-.psych-price{display:flex;flex-direction:column;gap:3px;padding:13px 15px;background:#FCF4EC;border-left:4px solid #82998A;margin:16px 0!important}.psych-price strong{font-size:20px;color:#80604F;font-weight:800}.psych-price span{font-size:10px;color:#52745F;font-weight:700}
+.psych-price{display:flex;flex-direction:column;gap:3px;padding:13px 15px;background:#FCF4EC;border-left:4px solid #82998A;margin:16px 0!important}
+.psych-price strong{font-size:20px;color:#80604F;font-weight:800}
+.psych-price span{font-size:10px;color:#52745F;font-weight:700}
 @media(max-width:900px){.bu-profile,.editorial{grid-template-columns:1fr}.bu-art{min-height:240px}}
 @media(max-width:600px){.bu-welcome{align-items:flex-start}.bu-profile{padding:22px}.story-strip,.extra-grid{grid-template-columns:1fr}.bu-guide{right:14px;bottom:86px}.bu-chat{right:12px;bottom:145px}}
 
-
-body[data-page="inicio"] main>section:not(#inicio){display:none}
-body[data-page="inicio"] .trust-strip{display:block}
-
-
 /* Fotografías y artes oficiales compartidos por MAREA */
-.bu-avatar{overflow:hidden;background:#FCF4EC;border:1px solid #80604F;color:transparent;font-size:0}.bu-avatar img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
-.bu-avatar img{display:none}
-.bu-art{background:#FCF4EC url('assets/bu-mascota.jpg') center 46%/contain no-repeat}
-.bu-art .bu-avatar{display:none}
-.bu-art small{background:#FCF4EC;padding:6px 10px;border-radius:4px}
-.hero-visual img{object-fit:cover;object-position:center 52%}
-.brand-logo-paper{display:block;width:min(220px,70%);height:auto;margin:0 auto 18px;border-radius:3px}
-.babygym-brand{display:block;width:min(260px,80%);height:auto;margin:20px auto;border-radius:4px}
-.hero-visual{background:#FCF4EC}
-
-
-.bu-avatar img{display:block!important;width:100%;height:100%;object-fit:contain;object-position:center}
-.bu-art{background:#FCF4EC!important}
-.bu-art .bu-portrait{display:block!important;width:min(260px,90%);height:245px;object-fit:contain;object-position:center;margin:auto}
+.bu-avatar img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.bu-art{background:#FCF4EC}
+.bu-art .bu-portrait{display:block;width:min(260px,90%);height:245px;object-fit:contain;object-position:center;margin:auto}
 .brand-logo-paper{width:150px;max-width:100%;height:auto;object-fit:contain;background:#FCF4EC;padding:4px;margin:0 0 16px}
-.babygym-brand{width:min(300px,85%);height:auto;max-height:260px;object-fit:contain;background:#FCF4EC;padding:8px}
-.hero-visual img{display:block!important;width:100%;height:540px;object-fit:cover;object-position:center 52%}
+.babygym-brand{width:min(300px,85%);height:auto;max-height:260px;object-fit:contain;background:#FCF4EC;padding:8px;margin:0 auto 12px}
+.hero-visual{background:#FCF4EC}
+.hero-visual img{display:block;width:100%;height:540px;object-fit:cover;object-position:center 52%}
 @media(max-width:900px){.hero-visual img{height:430px}}
 @media(max-width:600px){.hero-visual img{height:350px}}
 
-
-/* MAREA integral refinement · 16 Dec 2026 */
+/* Refinamiento visual MAREA */
 :root{--taupe:#604536;--ink:#49372D;--muted:#604F44;--sage:#B9DCC8;--sage-dark:#718F7D;--soft:#FCF4EC;--line:#E8DED5}
 body{color:var(--ink)}
 body :is(p,small,label,li,.navlinks a,.hero-note,.field label,.eyebrow,.footer a,.footer p,.copyright,.exp-link,.event-date,.form-hint){color:#604536}
-a,button{color:#604536}a:hover,button:hover,.navlinks a:hover,.footer a:hover{color:#718F7D!important}
-.navlinks{color:#604536}.navlinks a{color:#604536}
+a,button{color:#604536}
+a:hover,button:hover,.navlinks a:hover,.footer a:hover{color:#718F7D!important}
 .brand-mark{background:#fff url('assets/logo-marea-original.jpg') center/cover no-repeat;border:0;color:transparent;font-size:0}
-.brand-mark::first-letter{color:transparent}
 h1,h2,h3{font-weight:800}
 .section-head h2,.bu-profile h2,.editorial-copy h2,.location-copy h2,.voucher-copy h2{font-family:var(--sans);font-weight:800;letter-spacing:-.04em}
 .hero-visual img,.exp-card img,.detail-panel img,.event-card img,.editorial-photo,.bu-art,.booking-aside img,.map-frame{border-radius:18px;overflow:hidden}
 .exp-card,.event-card,.booking-shell,.detail-panel,.bu-profile,.extra-card,.story-card{border-radius:18px;overflow:hidden}
 .benefit-icon{border:1px solid #B9DCC8;background:#F3F8F4;color:#604536;font-size:24px}
-.bu-art{border:1px solid #E8DED5;background:radial-gradient(circle at 50% 35%,#FFFFFF 0,#FCF4EC 72%);box-shadow:0 16px 40px #60453612;position:relative}
+.bu-art{border:1px solid #E8DED5;background:radial-gradient(circle at 50% 35%,#FFFFFF 0,#FCF4EC 72%);box-shadow:0 16px 40px #60453612}
 .bu-art:before{content:'BU';position:absolute;top:18px;left:22px;font:700 10px var(--sans);letter-spacing:.22em;color:#718F7D}
 .bu-art .bu-portrait{width:min(78%,330px);height:300px;object-fit:contain;position:relative;z-index:1}
 .bu-art small{position:relative;z-index:2;color:#604536;background:#fff;padding:8px 16px;border-radius:999px}
@@ -255,19 +266,25 @@ h1,h2,h3{font-weight:800}
 .form-consents input{margin-top:3px;accent-color:#718F7D;flex:none}
 .form-consents details{font-size:11px;color:#604536}.form-consents summary{cursor:pointer;font-weight:700;color:#604536;margin-bottom:6px}
 .brand-logo-paper{border-radius:50%;width:104px;height:104px;object-fit:cover;object-position:center;margin:0 0 16px}
+.card-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto}
 @media(max-width:600px){.whatsapp-float{right:14px;bottom:94px}.bu-guide{bottom:158px}.bu-chat{bottom:210px}.map-frame{height:300px}}
-
 </style>
 </head>
 <body data-page="inicio">
 <div class="announcement">Un espacio para crecer, jugar y sentirnos acompañadas · Palmira, Valle del Cauca</div>
 <header>
  <div class="wrap nav">
-  <a class="brand" href="index.html" rel="noopener" aria-label="MAREA inicio"><span class="brand-mark">〰</span><span><span class="brand-name">MAREA</span><small>JUEGO · DESARROLLO · TRIBU</small></span></a>
-  <nav class="navlinks" id="navlinks">
-   <a href="esencia.html" rel="noopener">Nuestra esencia</a><a href="experiencias.html" rel="noopener">Experiencias</a><a href="psicologia.html" rel="noopener">Psicología</a><a href="bu.html" rel="noopener">Conoce a BU</a><a href="agenda.html" rel="noopener">Agenda</a><a href="ubicacion.html" rel="noopener">Ubicación</a>
+  <a class="brand" href="index.html" aria-label="MAREA inicio"><span class="brand-mark" aria-hidden="true">〰</span><span><span class="brand-name">MAREA</span><small>JUEGO · DESARROLLO · TRIBU</small></span></a>
+  <nav class="navlinks" id="navlinks" aria-label="Menú principal">
+   <a href="esencia.html">Nuestra esencia</a>
+   <a href="experiencias.html">Experiencias</a>
+   <a href="psicologia.html">Psicología</a>
+   <a href="bu.html">Conoce a BU</a>
+   <a href="agenda.html">Agenda</a>
+   <a href="ubicacion.html">Ubicación</a>
+   <a href="reservas.html">Reservar experiencia</a>
   </nav>
-  <div class="nav-actions"><a class="btn primary small" href="reservas.html" rel="noopener">Reservar experiencia</a><button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button></div>
+  <div class="nav-actions"><a class="btn primary small" href="reservas.html">Reservar experiencia</a><button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button></div>
  </div>
 </header>
 
@@ -278,9 +295,9 @@ h1,h2,h3{font-weight:800}
    <div class="eyebrow">Bienvenidos a MAREA</div>
    <h1>La infancia se descubre <em>jugando.</em></h1>
    <p class="hero-copy">Un espacio de movimiento, exploración y conexión para bebés. Una tribu para las mamás que creen que la maternidad no debería vivirse sola.</p>
-   <div class="hero-buttons"><a class="btn primary" href="experiencias.html" rel="noopener">Descubrir experiencias <span>↗</span></a><a class="btn sage" href="reservas.html" rel="noopener">Quiero reservar</a></div>
+   <div class="hero-buttons"><a class="btn primary" href="experiencias.html">Descubrir experiencias <span>↗</span></a><a class="btn sage" href="reservas.html">Quiero reservar</a></div>
    <div class="hero-note">Para bebés de 6 meses a 3 años y sus familias · Palmira, Colombia</div>
-   <div class="bu-welcome"><div class="bu-avatar" role="img" aria-label="BU, mascota oficial de MAREA"><img src="assets/bu-mascota.jpg" alt="BU, mascota oficial de MAREA"></div><div><strong>¡Hola! Soy BU, tu compañero explorador.</strong><p>Estoy aquí para darte la bienvenida y acompañarte a descubrir MAREA.</p></div></div>
+   <div class="bu-welcome"><div class="bu-avatar"><img src="assets/bu-mascota.jpg" alt="BU, mascota oficial de MAREA"></div><div><strong>¡Hola! Soy BU, tu compañero explorador.</strong><p>Estoy aquí para darte la bienvenida y acompañarte a descubrir <a href="bu.html" style="text-decoration:underline">MAREA</a>.</p></div></div>
   </div>
   <div class="hero-visual">
    <img src="assets/espacio-baby-gym.webp" alt="Momento de juego y conexión entre mamá y bebé">
@@ -304,7 +321,8 @@ h1,h2,h3{font-weight:800}
    <div class="benefit"><div class="benefit-icon" aria-label="Vínculo">♡</div><h3>Vínculo</h3><p>Momentos compartidos que fortalecen la conexión entre bebés y cuidadores.</p></div>
    <div class="benefit"><div class="benefit-icon" aria-label="Comunidad">◉</div><h3>Comunidad</h3><p>Un espacio seguro para conversar, compartir y sentirnos acompañadas.</p></div>
   </div>
-  <div class="bu-welcome" style="margin:34px auto 0;max-width:560px"><div class="bu-avatar" role="img" aria-label="BU, mascota oficial de MAREA"><img src="assets/bu-mascota.jpg" alt="BU, mascota oficial de MAREA"></div><div><strong>BU te invita a explorar.</strong><p>En cada experiencia encontrarás nuevas oportunidades para jugar, descubrir y compartir.</p></div></div>
+  <div style="text-align:center;margin-top:28px"><a class="btn sage small" href="esencia.html">Conocer nuestra esencia ↗</a></div>
+  <div class="bu-welcome" style="margin:34px auto 0;max-width:560px"><div class="bu-avatar"><img src="assets/bu-mascota.jpg" alt="BU, mascota oficial de MAREA"></div><div><strong>BU te invita a explorar.</strong><p>En cada experiencia encontrarás nuevas oportunidades para jugar, descubrir y compartir.</p></div></div>
  </div>
 </section>
 
@@ -312,46 +330,45 @@ h1,h2,h3{font-weight:800}
  <div class="wrap">
   <div class="section-head"><img class="babygym-brand" src="assets/logo-marea-baby-gym.webp" alt="Logo MAREA Baby Gym"><div class="eyebrow">Explora MAREA</div><h2>Experiencias para <em>cada momento.</em></h2><p>Elige una experiencia para conocer qué hacemos y encontrar la que mejor acompaña a tu familia.</p></div>
   <div class="experience-grid">
-   <article class="exp-card" data-exp="gym" tabindex="0" role="button" aria-label="Ver Baby Gym">
+   <article class="exp-card" data-exp="gym" data-href="experiencias.html" tabindex="0" role="button" aria-label="Ver Baby Gym">
     <img src="assets/espacio-baby-gym.webp" alt="Bebé jugando y explorando">
     <div class="exp-body"><div class="eyebrow">Movimiento y desarrollo</div><h3>Baby Gym Montessori</h3><p>Para bebés de 6 meses a 3 años: movimiento, exploración y desarrollo a través del juego.</p><span class="exp-link">Conocer la experiencia ↗</span></div>
    </article>
-   <article class="exp-card" data-exp="workshops" tabindex="0" role="button" aria-label="Ver talleres">
+   <article class="exp-card" data-exp="workshops" data-href="experiencias.html" tabindex="0" role="button" aria-label="Ver talleres">
     <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=900&q=85" alt="Actividad compartida en familia">
     <div class="exp-body"><div class="eyebrow">Crear y descubrir</div><h3>Talleres</h3><p>Encuentros temáticos y actividades para aprender, crear y disfrutar juntos.</p><span class="exp-link">Conocer los talleres ↗</span></div>
    </article>
-   <article class="exp-card" data-exp="moms" tabindex="0" role="button" aria-label="Ver experiencias para mamás">
+   <article class="exp-card" data-exp="moms" data-href="experiencias.html" tabindex="0" role="button" aria-label="Ver experiencias para mamás">
     <img src="https://images.unsplash.com/photo-1492721650713-5f6c5e2f5b20?auto=format&fit=crop&w=900&q=85" alt="Momento tranquilo de maternidad">
     <div class="exp-body"><div class="eyebrow">Encuentro y bienestar</div><h3>Tribu de mamás</h3><p>Espacios para conversar, respirar, compartir experiencias y construir comunidad.</p><span class="exp-link">Conocer la tribu ↗</span></div>
    </article>
-   <article class="exp-card" data-exp="events" tabindex="0" role="button" aria-label="Ver eventos especiales">
+   <article class="exp-card" data-exp="events" data-href="agenda.html" tabindex="0" role="button" aria-label="Ver eventos especiales">
     <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=85" alt="Familia compartiendo una experiencia">
     <div class="exp-body"><div class="eyebrow">Momentos especiales</div><h3>Eventos</h3><p>Experiencias en alianza con otras marcas: Baby Gym + helado, encuentros de bienestar y propuestas especiales para disfrutar en familia.</p><span class="exp-link">Ver eventos ↗</span></div>
    </article>
-   <article class="exp-card" data-exp="store" tabindex="0" role="button" aria-label="Ver Tienda MAREA">
+   <article class="exp-card" data-exp="store" data-href="experiencias.html" tabindex="0" role="button" aria-label="Ver Tienda MAREA">
     <img src="https://images.unsplash.com/photo-1607453998774-d533f65dac99?auto=format&fit=crop&w=900&q=85" alt="Objetos y detalles para regalar">
     <div class="exp-body"><div class="eyebrow">Detalles con intención</div><h3>Tienda MAREA</h3><p>Regalos, kits y pequeños rituales para acompañar momentos importantes.</p><span class="exp-link">Explorar la tienda ↗</span></div>
    </article>
-   <article class="exp-card" data-exp="gift" tabindex="0" role="button" aria-label="Ver bonos de regalo">
+   <article class="exp-card" data-exp="gift" data-href="bonos.html" tabindex="0" role="button" aria-label="Ver bonos de regalo">
     <img src="https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=900&q=85" alt="Regalo preparado con cariño">
     <div class="exp-body"><div class="eyebrow">Regala una experiencia</div><h3>Bonos de regalo</h3><p>Un detalle para esa mamá y ese bebé que merecen un momento para ellos.</p><span class="exp-link">Ver bonos ↗</span></div>
    </article>
   </div>
   <div class="detail-panel" id="detailPanel" aria-live="polite">
    <div><img id="detailImage" src="" alt=""></div>
-   <div><button class="detail-close" id="detailClose" aria-label="Cerrar">×</button><div class="eyebrow" id="detailEyebrow">Experiencia MAREA</div><h3 id="detailTitle"></h3><p id="detailText"></p><a class="btn primary" id="detailCta" href="reservas.html" rel="noopener">Consultar y reservar ↗</a></div>
+   <div><button class="detail-close" id="detailClose" aria-label="Cerrar">×</button><div class="eyebrow" id="detailEyebrow">Experiencia MAREA</div><h3 id="detailTitle"></h3><p id="detailText"></p><a class="btn primary" id="detailCta" href="reservas.html">Consultar y reservar ↗</a></div>
   </div>
  </div>
 </section>
-
 
 <section id="psicologia">
  <div class="wrap">
   <div class="section-head"><div class="eyebrow">Acompañamiento profesional</div><h2>Un espacio para <em>también cuidarte.</em></h2><p>La experiencia de MAREA integra espacios de bienestar y acompañamiento para las personas que sostienen la crianza.</p></div>
   <div class="extra-grid">
-   <article class="extra-card"><div class="eyebrow">Psicología</div><h3>Consulta individual</h3><p>Un espacio de escucha y acompañamiento psicológico, con atención confidencial y un proceso independiente de las actividades infantiles.</p><p class="psych-price"><strong>$90.000 COP</strong><span>Duración: 45 a 60 minutos</span></p><a class="exp-link" href="https://wa.me/573156689856?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20consulta%20psicol%C3%B3gica.">Consultar atención ↗</a></article>
-   <article class="extra-card"><div class="eyebrow">Vínculos</div><h3>Terapia de pareja</h3><p>Acompañamiento para trabajar la comunicación, los acuerdos y los desafíos de la vida en pareja.</p><p class="psych-price"><strong>$120.000 COP</strong><span>Duración: 45 a 60 minutos</span></p><a class="exp-link" href="https://wa.me/573156689856?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20terapia%20de%20pareja.">Solicitar información ↗</a></article>
-   <article class="extra-card"><div class="eyebrow">Crianza</div><h3>Orientación familiar</h3><p>Orientación en pautas de crianza respetuosa y acompañamiento a las familias en sus preguntas cotidianas.</p><p class="psych-price"><strong>$120.000 COP</strong><span>Duración: 45 a 60 minutos</span></p><a class="exp-link" href="https://wa.me/573156689856?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20orientaci%C3%B3n%20en%20crianza.">Conocer el servicio ↗</a></article>
+   <article class="extra-card"><div class="eyebrow">Psicología</div><h3>Consulta individual</h3><p>Un espacio de escucha y acompañamiento psicológico, con atención confidencial y un proceso independiente de las actividades infantiles.</p><p class="psych-price"><strong>$90.000 COP</strong><span>Duración: 45 a 60 minutos</span></p><div class="card-actions"><a class="exp-link" href="psicologia.html">Ver detalle ↗</a><a class="exp-link" href="https://wa.me/573156689856?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20consulta%20psicol%C3%B3gica." target="_blank" rel="noopener noreferrer">Consultar atención ↗</a></div></article>
+   <article class="extra-card"><div class="eyebrow">Vínculos</div><h3>Terapia de pareja</h3><p>Acompañamiento para trabajar la comunicación, los acuerdos y los desafíos de la vida en pareja.</p><p class="psych-price"><strong>$120.000 COP</strong><span>Duración: 45 a 60 minutos</span></p><div class="card-actions"><a class="exp-link" href="psicologia.html">Ver detalle ↗</a><a class="exp-link" href="https://wa.me/573156689856?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20terapia%20de%20pareja." target="_blank" rel="noopener noreferrer">Solicitar información ↗</a></div></article>
+   <article class="extra-card"><div class="eyebrow">Crianza</div><h3>Orientación familiar</h3><p>Orientación en pautas de crianza respetuosa y acompañamiento a las familias en sus preguntas cotidianas.</p><p class="psych-price"><strong>$120.000 COP</strong><span>Duración: 45 a 60 minutos</span></p><div class="card-actions"><a class="exp-link" href="psicologia.html">Ver detalle ↗</a><a class="exp-link" href="https://wa.me/573156689856?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20orientaci%C3%B3n%20en%20crianza." target="_blank" rel="noopener noreferrer">Conocer el servicio ↗</a></div></article>
   </div>
   <p class="form-hint" style="text-align:center;margin-top:18px">La información y los procesos de atención psicológica se gestionan de manera confidencial y separada de las actividades y registros comerciales de MAREA.</p>
  </div>
@@ -360,7 +377,7 @@ h1,h2,h3{font-weight:800}
 <section id="club">
  <div class="wrap">
   <div class="section-head"><div class="eyebrow">Un proyecto que viene</div><h2>Un lugar para leer, <em>conversar y encontrarnos.</em></h2><p>El Club de Lectura MAREA será un espacio para compartir historias, ideas y conversaciones que nos acompañen dentro y fuera de la maternidad.</p></div>
-  <div class="extra-card" style="max-width:680px;margin:auto;text-align:center"><div class="eyebrow">Próximamente</div><h3>Club de lectura MAREA</h3><p>Lecturas elegidas en comunidad, encuentros y conversaciones sin prisa. Estamos preparando los primeros detalles.</p><a class="btn sage small" href="https://wa.me/573156689856?text=Hola%20MAREA%2C%20quiero%20saber%20cuando%20abre%20el%20Club%20de%20Lectura.">Quiero conocer el club ↗</a></div>
+  <div class="extra-card" style="max-width:680px;margin:auto;text-align:center"><div class="eyebrow">Próximamente</div><h3>Club de lectura MAREA</h3><p>Lecturas elegidas en comunidad, encuentros y conversaciones sin prisa. Estamos preparando los primeros detalles.</p><div class="card-actions" style="justify-content:center"><a class="btn primary small" href="club-lectura.html">Ir al Club de Lectura ↗</a><a class="btn sage small" href="https://wa.me/573156689856?text=Hola%20MAREA%2C%20quiero%20saber%20cuando%20abre%20el%20Club%20de%20Lectura." target="_blank" rel="noopener noreferrer">Avisarme por WhatsApp ↗</a></div></div>
  </div>
 </section>
 
@@ -369,7 +386,7 @@ h1,h2,h3{font-weight:800}
   <div class="section-head"><div class="eyebrow">Un integrante especial de nuestra tribu</div><h2>¡Hola! Soy <em>BU.</em></h2><p>Tu compañero explorador, anfitrión y guía para descubrir todo lo que sucede en MAREA.</p></div>
   <div class="bu-profile">
    <div class="bu-art"><img class="bu-portrait" src="assets/bu-mascota.jpg" alt="BU, mascota oficial de MAREA"><small>BU, nuestro compañero explorador.</small></div>
-   <div><div class="eyebrow">Conoce a nuestro compañero</div><h2>Pequeñas aventuras, grandes descubrimientos.</h2><p>Soy curioso, cariñoso y me encanta explorar. En MAREA te acompaño a descubrir nuevas experiencias, conocer nuestros espacios y encontrar respuestas a tus preguntas.</p><p>Me encontrarás en Baby Gym, en la agenda, en los recorridos por la página y siempre que necesites una pequeña orientación.</p><button class="btn primary" type="button" onclick="openBuChat()">Pregúntale a BU ↗</button></div>
+   <div><div class="eyebrow">Conoce a nuestro compañero</div><h2>Pequeñas aventuras, grandes descubrimientos.</h2><p>Soy curioso, cariñoso y me encanta explorar. En MAREA te acompaño a descubrir nuevas experiencias, conocer nuestros espacios y encontrar respuestas a tus preguntas.</p><p>Me encontrarás en Baby Gym, en la agenda, en los recorridos por la página y siempre que necesites una pequeña orientación.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn primary" type="button" onclick="openBuChat()">Pregúntale a BU ↗</button><a class="btn sage" href="bu.html">Conocer más a BU ↗</a></div></div>
   </div>
  </div>
 </section>
@@ -382,22 +399,23 @@ h1,h2,h3{font-weight:800}
    <article class="story-card"><p>«Ver a mi bebé explorar y descubrir cosas nuevas es maravilloso».</p><small>Espacio reservado para testimonio real y autorizado.</small></article>
    <article class="story-card"><p>«Me encanta que también haya un lugar pensado para nosotras».</p><small>Espacio reservado para testimonio real y autorizado.</small></article>
   </div>
+  <div style="text-align:center;margin-top:28px"><a class="btn sage small" href="historias.html">Ver historias de la tribu ↗</a></div>
  </div>
 </section>
 
 <section id="fundadora">
  <div class="wrap editorial">
   <div class="editorial-photo"><div><span>Detrás de MAREA</span><p>Espacio reservado para una fotografía editorial de Samanta.</p></div></div>
-  <div class="editorial-copy"><div class="eyebrow">Conoce a la fundadora</div><h2>Hola, soy <em>Samanta.</em></h2><p>Soy psicóloga, mamá, emprendedora y una apasionada por crear espacios donde las personas puedan sentirse acompañadas, escuchadas y libres de ser ellas mismas.</p><p>La maternidad transformó mi manera de mirar el mundo y me llevó a imaginar un espacio que reuniera dos cosas fundamentales: el desarrollo de los niños y el bienestar de quienes los acompañan.</p><p>Así nació MAREA: un proyecto que une mi formación como psicóloga, mi experiencia como mamá y mi deseo de construir una comunidad donde podamos crecer juntas.</p><p><strong>Samanta Escobar</strong><br><small>Fundadora y creadora de MAREA</small></p></div>
+  <div class="editorial-copy"><div class="eyebrow">Conoce a la fundadora</div><h2>Hola, soy <em>Samanta.</em></h2><p>Soy psicóloga, mamá, emprendedora y una apasionada por crear espacios donde las personas puedan sentirse acompañadas, escuchadas y libres de ser ellas mismas.</p><p>La maternidad transformó mi manera de mirar el mundo y me llevó a imaginar un espacio que reuniera dos cosas fundamentales: el desarrollo de los niños y el bienestar de quienes los acompañan.</p><p>Así nació MAREA: un proyecto que une mi formación como psicóloga, mi experiencia como mamá y mi deseo de construir una comunidad donde podamos crecer juntas.</p><p><strong>Samanta Escobar</strong><br><small>Fundadora y creadora de MAREA</small></p><a class="btn sage small" href="fundadora.html">Conocer más detrás de MAREA ↗</a></div>
  </div>
 </section>
 
 <section id="agenda">
  <div class="wrap">
-  <div class="section-head"><div class="eyebrow">Próximos encuentros</div><h2>La agenda de <em>nuestra tribu.</em></h2><p>Encuentra aquí los eventos y talleres especiales. Escríbenos para conocer fechas, cupos y detalles de la programación vigente.</p></div>
+  <div class="section-head"><div class="eyebrow">Próximos encuentros</div><h2>La agenda de <em>nuestra tribu.</em></h2><p>Encuentra aquí los eventos y talleres especiales. Revisa la programación o escríbenos para conocer fechas y cupos.</p></div>
   <div class="events-grid">
-   <article class="event-card"><img src="assets/espacio-baby-gym.webp" alt="Bebés disfrutando una actividad"><div class="event-info"><div class="event-date">Experiencia especial</div><h3>Baby Gym & experiencias</h3><p>Encuentros de juego y movimiento con propuestas diferentes para compartir con tu bebé.</p><a class="btn sage small" href="https://wa.me/573156689856?text=Hola%20MAREA%2C%20quiero%20conocer%20las%20fechas%20de%20Baby%20Gym." rel="noopener">Consultar fechas ↗</a></div></article>
-   <article class="event-card"><img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=850&q=85" alt="Familia en un encuentro especial"><div class="event-info"><div class="event-date">Talleres y encuentros</div><h3>Próximamente en MAREA</h3><p>Actividades creativas, encuentros para mamás y eventos para vivir la maternidad en tribu.</p><a class="btn sage small" href="https://wa.me/573156689856?text=Hola%20MAREA%2C%20quiero%20recibir%20la%20agenda%20de%20eventos." rel="noopener">Ver agenda ↗</a></div></article>
+   <article class="event-card"><img src="assets/espacio-baby-gym.webp" alt="Bebés disfrutando una actividad"><div class="event-info"><div class="event-date">Experiencia especial</div><h3>Baby Gym & experiencias</h3><p>Encuentros de juego y movimiento con propuestas diferentes para compartir con tu bebé.</p><div class="card-actions"><a class="btn primary small" href="agenda.html">Ver agenda ↗</a><a class="btn sage small" href="https://wa.me/573156689856?text=Hola%20MAREA%2C%20quiero%20conocer%20las%20fechas%20de%20Baby%20Gym." target="_blank" rel="noopener noreferrer">Consultar fechas ↗</a></div></div></article>
+   <article class="event-card"><img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=850&q=85" alt="Familia en un encuentro especial"><div class="event-info"><div class="event-date">Talleres y encuentros</div><h3>Próximamente en MAREA</h3><p>Actividades creativas, encuentros para mamás y eventos para vivir la maternidad en tribu.</p><div class="card-actions"><a class="btn primary small" href="agenda.html">Ver agenda ↗</a><a class="btn sage small" href="reservas.html">Reservar cupo ↗</a></div></div></article>
   </div>
  </div>
 </section>
@@ -444,7 +462,10 @@ h1,h2,h3{font-weight:800}
     <div class="field"><label for="giftFrom">De parte de</label><input id="giftFrom" placeholder="Tu nombre" required></div>
     <div class="field"><label for="giftTo">Para</label><input id="giftTo" placeholder="Nombre de la mamá" required></div>
     <div class="field full"><label for="giftMessage">Dedicatoria (opcional)</label><input id="giftMessage" placeholder="Un mensaje especial"></div>
-    <button class="btn primary" type="submit">Quiero regalar MAREA ↗</button>
+    <div class="field full" style="flex-direction:row;gap:10px;flex-wrap:wrap;align-items:center">
+     <button class="btn primary" type="submit">Quiero regalar MAREA ↗</button>
+     <a class="btn sage small" href="bonos.html">Ver página de bonos ↗</a>
+    </div>
    </form>
   </div>
  </div>
@@ -452,8 +473,8 @@ h1,h2,h3{font-weight:800}
 
 <section id="ubicacion">
  <div class="wrap location-grid">
-  <div class="map-placeholder" style="display:block;padding:0;height:auto;background:#fff"><iframe class="map-frame" title="Mapa de MAREA en Conjunto Residencial Venecia, Palmira" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Calle+3+%2328-131,+Conjunto+Residencial+Venecia,+Palmira,+Valle+del+Cauca,+Colombia&output=embed"></iframe><div style="padding:15px 4px;text-align:left"><strong style="color:#604536">Calle 3 # 28 - 131 · Conjunto Residencial Venecia</strong><p style="font-size:12px;color:#604536;margin:4px 0">Palmira, Valle del Cauca, Colombia</p><a class="btn sage small" href="https://www.google.com/maps/search/?api=1&query=Calle+3+%2328-131,+Conjunto+Residencial+Venecia,+Palmira,+Valle+del+Cauca,+Colombia" target="_blank" rel="noopener">Cómo llegar ↗</a></div></div>
-  <div class="location-copy"><div class="eyebrow">Ven a conocernos</div><h2>Tu tribu te espera en <em>Palmira.</em></h2><p>Nos encuentras en Calle 3 # 28 - 131, Conjunto Residencial Venecia, Palmira, Valle del Cauca.</p><a class="btn primary" href="https://wa.me/573156689856?text=Hola%20MAREA%2C%20quiero%20conocer%20la%20ubicaci%C3%B3n%20exacta." rel="noopener">Pedir indicaciones por WhatsApp ↗</a></div>
+  <div class="map-placeholder" style="display:block;padding:0;height:auto;background:#fff"><iframe class="map-frame" title="Mapa de MAREA en Conjunto Residencial Venecia, Palmira" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Calle+3+%2328-131,+Conjunto+Residencial+Venecia,+Palmira,+Valle+del+Cauca,+Colombia&output=embed"></iframe><div style="padding:15px 4px;text-align:left"><strong style="color:#604536">Calle 3 # 28 - 131 · Conjunto Residencial Venecia</strong><p style="font-size:12px;color:#604536;margin:4px 0">Palmira, Valle del Cauca, Colombia</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><a class="btn sage small" href="https://www.google.com/maps/search/?api=1&query=Calle+3+%2328-131,+Conjunto+Residencial+Venecia,+Palmira,+Valle+del+Cauca,+Colombia" target="_blank" rel="noopener noreferrer">Cómo llegar ↗</a><a class="btn small" href="ubicacion.html">Ver página de ubicación ↗</a></div></div></div>
+  <div class="location-copy"><div class="eyebrow">Ven a conocernos</div><h2>Tu tribu te espera en <em>Palmira.</em></h2><p>Nos encuentras en Calle 3 # 28 - 131, Conjunto Residencial Venecia, Palmira, Valle del Cauca.</p><a class="btn primary" href="https://wa.me/573156689856?text=Hola%20MAREA%2C%20quiero%20conocer%20la%20ubicaci%C3%B3n%20exacta." target="_blank" rel="noopener noreferrer">Pedir indicaciones por WhatsApp ↗</a></div>
  </div>
 </section>
 </main>
@@ -461,24 +482,24 @@ h1,h2,h3{font-weight:800}
 <footer class="footer">
  <div class="wrap">
   <div class="footer-grid">
-   <div><img class="brand-logo-paper" src="assets/logo-marea-original.jpg" alt="Logo original de MAREA sobre papel texturizado"><a class="brand" href="index.html" rel="noopener"><span class="brand-mark">〰</span><span><span class="brand-name">MAREA</span><small>JUEGO · DESARROLLO · TRIBU</small></span></a><p style="max-width:280px">Un espacio para bebés. Una tribu para mamás. Porque la maternidad no debería vivirse sola.</p></div>
-   <div><h4>Explora</h4><div class="footer-links"><a href="experiencias.html" rel="noopener">Experiencias</a><a href="psicologia.html" rel="noopener">Psicología</a><a href="club-lectura.html" rel="noopener">Club de lectura</a><a href="bu.html" rel="noopener">Conoce a BU</a><a href="agenda.html" rel="noopener">Agenda de eventos</a><a href="bonos.html" rel="noopener">Bonos de regalo</a><a href="reservas.html" rel="noopener">Reservas</a></div></div>
-   <div><h4>Conversemos</h4><div class="footer-links"><a href="https://wa.me/573156689856" rel="noopener">WhatsApp · 315 668 9856</a><a href="https://www.instagram.com/marea.tribu/" rel="noopener">Instagram · @marea.tribu</a><a href="ubicacion.html" rel="noopener">Palmira, Valle del Cauca</a></div></div>
+   <div><img class="brand-logo-paper" src="assets/logo-marea-original.jpg" alt="Logo original de MAREA sobre papel texturizado"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">〰</span><span><span class="brand-name">MAREA</span><small>JUEGO · DESARROLLO · TRIBU</small></span></a><p style="max-width:280px">Un espacio para bebés. Una tribu para mamás. Porque la maternidad no debería vivirse sola.</p></div>
+   <div><h4>Explora</h4><div class="footer-links"><a href="esencia.html">Nuestra esencia</a><a href="experiencias.html">Experiencias</a><a href="psicologia.html">Psicología</a><a href="bu.html">Conoce a BU</a><a href="agenda.html">Agenda de eventos</a><a href="ubicacion.html">Ubicación</a><a href="reservas.html">Reservar experiencia</a><a href="club-lectura.html">Club de lectura</a><a href="bonos.html">Bonos de regalo</a><a href="historias.html">Historias de la tribu</a><a href="fundadora.html">Detrás de MAREA</a></div></div>
+   <div><h4>Conversemos</h4><div class="footer-links"><a href="https://wa.me/573156689856" target="_blank" rel="noopener noreferrer">WhatsApp · 315 668 9856</a><a href="https://www.instagram.com/marea.tribu/" target="_blank" rel="noopener noreferrer">Instagram · @marea.tribu</a><a href="ubicacion.html">Palmira, Valle del Cauca</a></div></div>
   </div>
   <div class="copyright"><span>© 2026 MAREA. Todos los derechos reservados.</span><span>Hecho con cariño para nuestra tribu.</span></div>
  </div>
 </footer>
-<a class="whatsapp-float" href="https://wa.me/573156689856?text=Hola%20MAREA%2C%20quiero%20informaci%C3%B3n." rel="noopener" aria-label="Escribir a MAREA por WhatsApp">✆</a>
+<a class="whatsapp-float" href="https://wa.me/573156689856?text=Hola%20MAREA%2C%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener noreferrer" aria-label="Escribir a MAREA por WhatsApp">✆</a>
 
-
-<button class="bu-guide" type="button" onclick="openBuChat()" aria-label="Preguntarle a BU"><span class="bu-avatar" role="img" aria-label="BU, mascota oficial de MAREA"><img src="assets/bu-mascota.jpg" alt="BU, mascota oficial de MAREA"></span><span>¿Hablamos? Soy BU</span></button>
+<button class="bu-guide" type="button" onclick="openBuChat()" aria-label="Preguntarle a BU"><span class="bu-avatar"><img src="assets/bu-mascota.jpg" alt="BU, mascota oficial de MAREA"></span><span>¿Hablamos? Soy BU</span></button>
 <div class="bu-chat" id="buChat" role="dialog" aria-label="Asistente de MAREA, BU">
- <div class="bu-chat-head"><span class="bu-avatar" role="img" aria-label="BU, mascota oficial de MAREA"><img src="assets/bu-mascota.jpg" alt="BU, mascota oficial de MAREA"></span><div><strong>Pregúntale a BU</strong><small>Guía de MAREA · Respuestas informativas</small></div><button class="bu-chat-close" onclick="closeBuChat()" aria-label="Cerrar">×</button></div>
- <div class="bu-chat-body" id="buChatBody"><div class="bu-msg">¡Hola! Soy BU. 🐻 Puedo orientarte sobre Baby Gym, edades, reservas, agenda y cómo llegar. ¿Qué te gustaría descubrir?</div><div class="bu-quick"><button onclick="askBu('¿Desde qué edad pueden asistir?')">Edades</button><button onclick="askBu('¿Cómo reservo?')">Reservas</button><button onclick="askBu('¿Qué actividades tienen?')">Actividades</button><button onclick="askBu('¿Dónde están ubicados?')">Ubicación</button></div></div>
+ <div class="bu-chat-head"><span class="bu-avatar"><img src="assets/bu-mascota.jpg" alt="BU, mascota oficial de MAREA"></span><div><strong>Pregúntale a BU</strong><small>Guía de MAREA · Respuestas informativas</small></div><button class="bu-chat-close" type="button" onclick="closeBuChat()" aria-label="Cerrar">×</button></div>
+ <div class="bu-chat-body" id="buChatBody"><div class="bu-msg">¡Hola! Soy BU. 🐻 Puedo orientarte sobre Baby Gym, edades, reservas, agenda y cómo llegar. ¿Qué te gustaría descubrir?</div><div class="bu-quick"><button type="button" onclick="askBu('¿Desde qué edad pueden asistir?')">Edades</button><button type="button" onclick="askBu('¿Cómo reservo?')">Reservas</button><button type="button" onclick="askBu('¿Qué actividades tienen?')">Actividades</button><button type="button" onclick="askBu('¿Dónde están ubicados?')">Ubicación</button></div></div>
  <form class="bu-chat-input" id="buChatForm"><input id="buQuestion" placeholder="Escribe tu pregunta..." autocomplete="off" aria-label="Escribe tu pregunta"><button type="submit">Enviar</button></form>
 </div>
-\n<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
- <div class="modal"><button class="modal-close" id="modalClose" aria-label="Cerrar">×</button><div class="eyebrow">Un regalo MAREA</div><h3 id="modalTitle">Regala un momento especial</h3><p>Completa los datos del bono en la sección de regalo y envíanos tu solicitud por WhatsApp.</p><a class="btn primary" href="bonos.html" rel="noopener" id="modalGoGift">Ir a bonos de regalo ↗</a></div>
+
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal"><button class="modal-close" id="modalClose" type="button" aria-label="Cerrar">×</button><div class="eyebrow">Un regalo MAREA</div><h3 id="modalTitle">Regala un momento especial</h3><p>Completa los datos del bono en la sección de regalo y envíanos tu solicitud por WhatsApp.</p><a class="btn primary" href="bonos.html" id="modalGoGift">Ir a bonos de regalo ↗</a></div>
 </div>
 
 <script>
@@ -491,12 +512,12 @@ menuToggle.addEventListener('click',()=>navlinks.classList.toggle('open'));
 navlinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navlinks.classList.remove('open')));
 
 const expData={
- gym:{eyebrow:'Movimiento y desarrollo',title:'Baby Gym',text:'Sesiones de juego y movimiento en grupos pequeños, con propuestas de exploración y materiales que invitan a los bebés a descubrir su cuerpo y su entorno. Escríbenos para conocer los grupos según la edad de tu bebé y los próximos cupos.',img:'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=900&q=85',cta:'Consultar Baby Gym'},
- workshops:{eyebrow:'Crear y descubrir',title:'Talleres',text:'Actividades temáticas para compartir, crear y descubrir en familia. La programación cambia durante el año; contáctanos para conocer los próximos talleres y reservar tu lugar.',img:'https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=900&q=85',cta:'Consultar talleres'},
- moms:{eyebrow:'Encuentro y bienestar',title:'Tribu de mamás',text:'Encuentros para conversar sin juicios, compartir experiencias y recordar que no tenemos que vivir la maternidad solas. Pregúntanos por las próximas fechas.',img:'https://images.unsplash.com/photo-1492721650713-5f6c5e2f5b20?auto=format&fit=crop&w=900&q=85',cta:'Conocer la tribu'},
- events:{eyebrow:'Momentos especiales',title:'Eventos MAREA',text:'Experiencias especiales, encuentros y colaboraciones con otras marcas para crear recuerdos junto a tu bebé. Consulta la agenda vigente y los cupos disponibles.',img:'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=85',cta:'Ver próximos eventos'},
- store:{eyebrow:'Detalles con intención',title:'Tienda MAREA',text:'Una selección de detalles, kits y pequeños rituales pensados para regalar, acompañar y celebrar momentos importantes. Escríbenos para conocer los productos disponibles.',img:'https://images.unsplash.com/photo-1607453998774-d533f65dac99?auto=format&fit=crop&w=900&q=85',cta:'Consultar tienda'},
- gift:{eyebrow:'Regala una experiencia',title:'Bonos de regalo',text:'Un regalo pensado para esa mamá especial y su bebé. Puedes elegir una experiencia o consultar por un valor personalizado y preparar una dedicatoria.',img:'https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=900&q=85',cta:'Crear un bono'}
+ gym:{eyebrow:'Movimiento y desarrollo',title:'Baby Gym',text:'Sesiones de juego y movimiento en grupos pequeños, con propuestas de exploración y materiales que invitan a los bebés a descubrir su cuerpo y su entorno. Escríbenos para conocer los grupos según la edad de tu bebé y los próximos cupos.',img:'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=900&q=85',cta:'Ver experiencias',href:'experiencias.html'},
+ workshops:{eyebrow:'Crear y descubrir',title:'Talleres',text:'Actividades temáticas para compartir, crear y descubrir en familia. La programación cambia durante el año; contáctanos para conocer los próximos talleres y reservar tu lugar.',img:'https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=900&q=85',cta:'Ver talleres y experiencias',href:'experiencias.html'},
+ moms:{eyebrow:'Encuentro y bienestar',title:'Tribu de mamás',text:'Encuentros para conversar sin juicios, compartir experiencias y recordar que no tenemos que vivir la maternidad solas. Pregúntanos por las próximas fechas.',img:'https://images.unsplash.com/photo-1492721650713-5f6c5e2f5b20?auto=format&fit=crop&w=900&q=85',cta:'Conocer la tribu',href:'experiencias.html'},
+ events:{eyebrow:'Momentos especiales',title:'Eventos MAREA',text:'Experiencias especiales, encuentros y colaboraciones con otras marcas para crear recuerdos junto a tu bebé. Consulta la agenda vigente y los cupos disponibles.',img:'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=85',cta:'Ver agenda de eventos',href:'agenda.html'},
+ store:{eyebrow:'Detalles con intención',title:'Tienda MAREA',text:'Una selección de detalles, kits y pequeños rituales pensados para regalar, acompañar y celebrar momentos importantes. Escríbenos para conocer los productos disponibles.',img:'https://images.unsplash.com/photo-1607453998774-d533f65dac99?auto=format&fit=crop&w=900&q=85',cta:'Explorar experiencias',href:'experiencias.html'},
+ gift:{eyebrow:'Regala una experiencia',title:'Bonos de regalo',text:'Un regalo pensado para esa mamá especial y su bebé. Puedes elegir una experiencia o consultar por un valor personalizado y preparar una dedicatoria.',img:'https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=900&q=85',cta:'Ir a bonos de regalo',href:'bonos.html'}
 };
 const panel=document.getElementById('detailPanel');
 document.querySelectorAll('.exp-card').forEach(card=>{
@@ -509,7 +530,7 @@ document.querySelectorAll('.exp-card').forEach(card=>{
   document.getElementById('detailText').textContent=d.text;
   const cta=document.getElementById('detailCta');
   cta.textContent=d.cta+' ↗';
-  cta.onclick=(e)=>{if(card.dataset.exp==='gift'){e.preventDefault();window.location.href='bonos.html';}};
+  cta.href=d.href || card.dataset.href || 'reservas.html';
   panel.classList.add('active');panel.scrollIntoView({behavior:'smooth',block:'nearest'});
  };
  card.addEventListener('click',open);
@@ -548,8 +569,8 @@ document.getElementById('bookingForm').addEventListener('submit',e=>{
  const [y,m,d]=date.split('-'); const formatted=`${d}/${m}/${y}`;
  const msg=`Hola MAREA 🤎 Quiero solicitar una reserva.\n\nExperiencia: ${exp}\nFecha: ${formatted}\nHorario: ${time}\nAdulto responsable: ${name}\nCelular: ${phone}\nCorreo: ${email}\nBarrio: ${neighborhood}\nBebé: ${baby}\nFecha de nacimiento: ${birth}\nEdad indicada: ${age}\nReglamento aceptado: Sí\nTratamiento de datos aceptado: Sí\nAutorización de imagen: ${photo}\nNotas: ${notes}\n\n¿Me confirman si hay disponibilidad?`;
  document.getElementById('bookingResult').style.display='block';
- document.getElementById('bookingResult').textContent='Se abrirá WhatsApp con tu solicitud. La reserva queda pendiente de confirmación. La conexión automática con Airtable todavía debe configurarse en el backend seguro.';
- window.open(WA_URL(msg),'_blank','noopener');
+ document.getElementById('bookingResult').textContent='Se abrirá WhatsApp con tu solicitud. La reserva queda pendiente de confirmación.';
+ window.open(WA_URL(msg),'_blank','noopener,noreferrer');
 });
 document.getElementById('voucherForm').addEventListener('submit',e=>{
  e.preventDefault();
@@ -558,7 +579,7 @@ document.getElementById('voucherForm').addEventListener('submit',e=>{
  const to=document.getElementById('giftTo').value.trim();
  const dedication=document.getElementById('giftMessage').value.trim()||'Sin dedicatoria por ahora';
  const msg=`Hola MAREA 🤎 Quiero comprar un bono de regalo.\n\nTipo de bono: ${type}\nDe parte de: ${from}\nPara: ${to}\nDedicatoria: ${dedication}\n\nCuéntame cómo puedo realizar el pago y recibir el bono.`;
- window.open(WA_URL(msg),'_blank','noopener');
+ window.open(WA_URL(msg),'_blank','noopener,noreferrer');
 });
 document.getElementById('modalClose').addEventListener('click',()=>document.getElementById('modalBackdrop').classList.remove('show'));
 document.getElementById('modalGoGift').addEventListener('click',()=>document.getElementById('modalBackdrop').classList.remove('show'));
@@ -567,12 +588,12 @@ function openBuChat(){document.getElementById('buChat').classList.add('open');}
 function closeBuChat(){document.getElementById('buChat').classList.remove('open');}
 const buAnswers=[
  {keys:['edad','mes','año','cuantos','cuántos'],answer:'En Baby Gym Montessori recibimos bebés de 6 meses a 3 años. 🤎 Si me cuentas la edad de tu peque, el equipo de MAREA puede orientarte sobre el grupo adecuado.'},
- {keys:['reserva','reserv','cupo','inscrib','agendar'],answer:'¡Qué emoción que quieras venir! Puedes completar el formulario de reserva de esta página. La solicitud se envía por WhatsApp y el equipo confirma disponibilidad; no queda reservada automáticamente.'},
+ {keys:['reserva','reserv','cupo','inscrib','agendar'],answer:'¡Qué emoción que quieras venir! Puedes completar el formulario de reserva de esta página o ir a Reservas. La solicitud se envía por WhatsApp y el equipo confirma disponibilidad.'},
  {keys:['horario','hora','abren','atienden'],answer:'Los horarios habituales que tenemos publicados son de lunes a sábado, de 10:30 a. m. a 11:30 a. m. y de 2:00 p. m. a 3:00 p. m. Confirma siempre la disponibilidad con el equipo.'},
  {keys:['actividad','taller','evento','agenda','baby gym','montessori'],answer:'En MAREA encontrarás Baby Gym Montessori, talleres y eventos para bebés, experiencias para mamá, encuentros de tribu y actividades en alianza. Revisa la agenda o escríbenos para conocer la programación vigente.'},
- {keys:['ubicación','ubicacion','dirección','direccion','donde','dónde','llegar'],answer:'Estamos en Palmira, Valle del Cauca. La dirección exacta se comparte por WhatsApp para orientarte antes de tu visita.'},
- {keys:['psicolog','terapia','pareja','crianza'],answer:'También contamos con servicios de psicología, terapia de pareja y orientación familiar. Para cuidar tu privacidad, estas consultas se atienden por un canal independiente. Puedes solicitar información directamente al equipo.'},
- {keys:['club','lectura','libro'],answer:'¡Se viene el Club de Lectura MAREA! Estamos preparando las lecturas y los primeros encuentros. Puedes dejarnos tu interés desde la sección del club.'},
+ {keys:['ubicación','ubicacion','dirección','direccion','donde','dónde','llegar'],answer:'Estamos en Palmira, Valle del Cauca (Calle 3 # 28 - 131, Conjunto Residencial Venecia). También puedes revisar la sección o página de Ubicación.'},
+ {keys:['psicolog','terapia','pareja','crianza'],answer:'También contamos con servicios de psicología, terapia de pareja y orientación familiar. Para cuidar tu privacidad, estas consultas se atienden por un canal independiente.'},
+ {keys:['club','lectura','libro'],answer:'¡Se viene el Club de Lectura MAREA! Estamos preparando las lecturas y los primeros encuentros. Puedes visitar la sección o página del club.'},
  {keys:['precio','valor','cuesta','costo','pagar'],answer:'Los precios pueden variar según la experiencia y la programación. Para darte un valor actualizado, lo mejor es consultar directamente con el equipo de MAREA por WhatsApp.'}
 ];
 function askBu(q){
@@ -582,13 +603,12 @@ function askBu(q){
  const found=buAnswers.find(item=>item.keys.some(k=>normalized.includes(k)));
  const answer=found?found.answer:'¡Buena pregunta! No quiero darte información equivocada. 🤎 El equipo de MAREA puede ayudarte por WhatsApp con ese detalle.';
  const reply=document.createElement('div');reply.className='bu-msg';reply.textContent=answer;body.appendChild(reply);
- const link=document.createElement('a');link.className='btn sage small';link.href=WA_URL('Hola MAREA 🤎 BU me sugirió consultar con ustedes. Mi pregunta es: '+q);link.target='_blank';link.rel='noopener';link.textContent='Hablar con el equipo ↗';body.appendChild(link);
+ const link=document.createElement('a');link.className='btn sage small';link.href=WA_URL('Hola MAREA 🤎 BU me sugirió consultar con ustedes. Mi pregunta es: '+q);link.target='_blank';link.rel='noopener noreferrer';link.textContent='Hablar con el equipo ↗';body.appendChild(link);
  body.scrollTop=body.scrollHeight;
 }
 document.getElementById('buChatForm').addEventListener('submit',e=>{
  e.preventDefault();const input=document.getElementById('buQuestion');const q=input.value.trim();if(!q)return;askBu(q);input.value='';
 });
-
 </script>
 </body>
 </html>
