@@ -1,0 +1,77 @@
+/* MAREA — Sistema visual v1
+   Hoja de estilos modular: integrar en la base funcional sin reemplazar su JS ni su navegación.
+*/
+:root {
+  --marea-white: #FFFFFF;
+  --marea-sage: #ACB2AF;
+  --marea-sage-deep: #78837D;
+  --marea-taupe: #9E8E82;
+  --marea-cream: #F7F3EF;
+  --marea-sand: #E8E3DE;
+  --marea-ink: #51463F;
+  --marea-text: #5E554E;
+  --marea-border: rgba(158, 142, 130, .22);
+  --marea-radius-sm: 12px;
+  --marea-radius-md: 20px;
+  --marea-radius-lg: 28px;
+  --marea-shadow: 0 12px 34px rgba(76, 62, 49, .08);
+  --marea-content-width: 1180px;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--marea-white);
+  color: var(--marea-text);
+  font-family: "Montserrat", "Aptos", sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .marea-display {
+  color: var(--marea-ink);
+  font-family: "Montserrat", "Aptos", sans-serif;
+  font-weight: 750;
+  letter-spacing: -.035em;
+  line-height: 1.12;
+}
+.marea-editorial, blockquote, .marea-quote {
+  font-family: "Playfair Display", Georgia, serif;
+  color: var(--marea-taupe);
+}
+a { color: var(--marea-ink); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+a:hover, a:focus-visible { color: var(--marea-sage-deep); }
+
+.marea-container { width: min(calc(100% - 40px), var(--marea-content-width)); margin-inline: auto; }
+.marea-section { padding-block: clamp(64px, 8vw, 112px); }
+.marea-card {
+  background: #fff;
+  border: 1px solid var(--marea-border);
+  border-radius: var(--marea-radius-md);
+  box-shadow: var(--marea-shadow);
+  overflow: hidden;
+}
+.marea-card__body { padding: clamp(20px, 3vw, 32px); }
+.marea-button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 12px 24px;
+  border: 1px solid var(--marea-taupe); border-radius: 999px;
+  background: var(--marea-taupe); color: #fff; font-weight: 650;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.marea-button:hover { background: var(--marea-sage-deep); border-color: var(--marea-sage-deep); color: #fff; transform: translateY(-1px); }
+.marea-button--outline { background: transparent; color: var(--marea-ink); }
+.marea-button--outline:hover { color: #fff; }
+
+.marea-photo {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  border-radius: var(--marea-radius-lg);
+}
+.marea-photo-frame { overflow: hidden; border-radius: var(--marea-radius-lg); background: var(--marea-cream); }
+.marea-caption { color: var(--marea-taupe); font-size: .88rem; }
+.marea-soft-panel { background: var(--marea-cream); border-radius: var(--marea-radius-lg); padding: clamp(24px, 4vw, 48px); }
+.marea-divider { width: 64px; height: 2px; background: var(--marea-sage); border: 0; margin: 20px auto; }
+
+:focus-visible { outline: 3px solid var(--marea-sage-deep); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
