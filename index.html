@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>document.documentElement.classList.add('section-navigation');</script>
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/jpeg" href="assets/logo-marea-original.jpg">
 <title>MAREA | Juego · Desarrollo · Tribu en Palmira</title>
@@ -71,7 +72,7 @@ header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.97);backdr
 /* Menú hamburguesa funcional en escritorio y móvil */
 .menu-toggle{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:#fff;border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer;color:var(--taupe);transition:.2s}
 .menu-toggle:hover{background:var(--soft);border-color:var(--sage-dark)}
-.navlinks{display:none;position:absolute;top:76px;right:0;min-width:270px;background:#fff;padding:18px 22px;border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px;box-shadow:0 18px 45px rgba(73,55,45,.12);flex-direction:column;align-items:stretch;gap:6px;z-index:101}
+.navlinks{display:none;position:absolute;top:76px;right:0;min-width:270px;max-height:calc(100vh - 92px);max-height:calc(100dvh - 92px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;background:#fff;padding:18px 22px;border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px;box-shadow:0 18px 45px rgba(73,55,45,.12);flex-direction:column;align-items:stretch;gap:6px;z-index:101}
 .navlinks.open{display:flex}
 .navlinks a{font-size:13px;font-weight:600;color:#604536;padding:10px 12px;border-radius:8px;transition:.15s}
 .navlinks a:hover{background:var(--soft);color:#718F7D!important}
@@ -85,6 +86,13 @@ header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.97);backdr
 .btn.dark{background:var(--ink);border-color:var(--ink);color:white}
 .btn.small{padding:10px 16px;font-size:10px}
 
+/* Navegación por vistas: cada sección se abre como una pantalla independiente */
+body.section-navigation main> :not(.is-active){display:none!important}
+
+body.section-navigation main>section.is-active{display:block!important;animation:section-arrive .32s ease both}
+@keyframes section-arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+body.section-navigation .navlinks a[aria-current="page"]{background:var(--soft);color:var(--sage-dark)}
+@media(prefers-reduced-motion:reduce){body.section-navigation main>section.is-active{animation:none}}
 /* Secciones */
 .hero{padding:42px 0 70px}
 .hero-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:56px;align-items:center}
@@ -114,19 +122,56 @@ section{padding:88px 0}
 
 .benefit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
 .benefit{text-align:center;padding:10px}
-.benefit-icon{width:54px;height:54px;border:1px solid #B9DCC8;background:#F3F8F4;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;color:#604536;font-family:var(--serif);font-size:24px}
+.benefit-icon{width:112px;height:112px;margin:0 auto 16px;display:grid;place-items:center;background:transparent}
+.benefit-icon img{width:100%;height:100%;object-fit:contain}
 .benefit h3{font-family:var(--serif);font-size:21px;color:var(--taupe);margin:0 0 8px}
 .benefit p{font-size:12px;color:var(--muted);margin:0}
 
+/* Cintas en movimiento al cierre de Nuestra esencia */
+.brand-ribbons{position:relative;width:100%;height:140px;margin:112px 0 48px;overflow-x:clip;overflow-y:visible;}
+.ribbon{position:absolute;left:-4%;width:108%;overflow:hidden;white-space:nowrap;padding:11px 0;}
+.ribbon-sage{top:0;background:#DDEDE3;color:#52745F;}
+.ribbon-cream{top:78px;background:#F3E5D6;color:#765640;}
+.ribbon-track{display:flex;width:max-content;animation:ribbon-scroll 30s linear infinite;}
+.ribbon-sage .ribbon-track{animation-name:ribbon-scroll-long;animation-duration:42s;}
+.ribbon-cream .ribbon-track{animation-name:ribbon-scroll-long;animation-direction:reverse;animation-duration:48s;}
+.ribbon-group{display:flex;flex-shrink:0;align-items:center;gap:20px;padding-right:20px;font-size:15px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;}
+.ribbon-group span{display:inline-flex;align-items:center;gap:20px;}
+.ribbon-group b{font-size:12px;color:#B9DCC8;}
+.ribbon-cream .ribbon-group b{color:#C8B39F;}
+@keyframes ribbon-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes ribbon-scroll-long{from{transform:translateX(0)}to{transform:translateX(-33.333%)}}
+
 .experience-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.exp-card{border:1px solid var(--line);background:white;cursor:pointer;transition:.25s;display:flex;flex-direction:column;border-radius:18px;overflow:hidden}
-.exp-card:hover{transform:translateY(-5px);box-shadow:0 18px 45px #0000000b}
-.exp-card img{height:245px}
+.exp-card{border:1px solid var(--line);background:white;cursor:pointer;transition:transform .28s,box-shadow .28s,border-color .28s;display:flex;flex-direction:column;border-radius:18px;overflow:hidden}
+.exp-card:hover,.exp-card:focus-visible{transform:translateY(-6px);box-shadow:0 20px 44px #60453620;border-color:var(--sage);outline:none}
+.exp-visual{height:245px;position:relative;overflow:hidden;background:var(--soft)}
+.exp-visual img{height:100%;transition:transform .55s}
+.exp-card:hover .exp-visual img,.exp-card:focus-visible .exp-visual img{transform:scale(1.06)}
+.exp-peek{position:absolute;inset:auto 0 0;padding:38px 20px 16px;background:linear-gradient(transparent,#38271ecb);color:#fff;font-size:10px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
+.exp-card:hover .exp-peek,.exp-card:focus-visible .exp-peek{opacity:1;transform:translateY(0)}
 .exp-body{padding:23px;display:flex;flex-direction:column;flex:1}
 .exp-body .eyebrow{font-size:9px}
 .exp-body h3{font-family:var(--serif);font-size:26px;color:var(--taupe);margin:10px 0}
 .exp-body p{font-size:13px;color:var(--muted);margin:0 0 20px}
 .exp-link{margin-top:auto;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--sage-dark);font-weight:700}
+
+.why-section{position:relative;isolation:isolate;background:linear-gradient(rgba(252,244,236,.70),rgba(252,244,236,.78)),url('assets/why-marea-babygym-bg.jpg') center 55%/cover no-repeat}
+.why-grid{display:grid;grid-template-columns:1fr;align-items:center}
+.why-points{display:grid;gap:20px;max-width:720px;padding:24px 28px;border:1px solid rgba(232,222,213,.9);border-radius:18px;background:rgba(255,255,255,.78);box-shadow:0 10px 30px rgba(73,55,45,.08);backdrop-filter:blur(2px)}
+.why-item{display:grid;grid-template-columns:50px 1fr;gap:16px;align-items:start}
+.why-icon{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#EAF3ED;color:var(--sage-dark);font-size:20px;font-weight:700}
+.why-item:nth-child(2) .why-icon{background:#F4EEE7;color:#8C7765}
+.why-item:nth-child(3) .why-icon{background:#F7F0E8;color:#8C7765}
+.why-item h3{font-family:var(--serif);font-size:21px;color:var(--taupe);margin:0 0 6px}
+.why-item p{font-size:13px;color:var(--muted);margin:0}
+.moments-gallery{overflow-x:clip;padding:22px 0 48px;background:#fff}
+.moments-track{display:flex;width:max-content;animation:moments-scroll 48s linear infinite}
+.moments-gallery:hover .moments-track{animation-play-state:paused}
+.moments-group{display:flex;flex-shrink:0;gap:18px;padding-right:18px}
+.moments-card{width:clamp(240px,19vw,340px);aspect-ratio:4/5;flex:0 0 auto;overflow:hidden;margin:0;border:1px solid var(--line);border-radius:16px;background:var(--soft);box-shadow:0 8px 20px rgba(73,55,45,.1)}
+.moments-card img{width:100%;height:100%;object-fit:contain;background:var(--soft)}
+@keyframes moments-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 .detail-panel{display:none;margin-top:24px;border:1px solid var(--line);padding:28px;background:#fff;border-radius:18px;overflow:hidden}
 .detail-panel.active{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:center}
@@ -134,6 +179,51 @@ section{padding:88px 0}
 .detail-panel h3{font-family:var(--serif);font-size:30px;color:var(--taupe);margin:6px 0}
 .detail-panel p{color:var(--muted);font-size:13px}
 .detail-close{float:right;border:0;background:white;color:var(--muted);cursor:pointer;font-size:22px}
+
+.gym-detail{display:none;margin-top:24px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;scroll-margin-top:100px}
+.gym-detail.active{display:block}
+.gym-detail-toolbar{display:flex;justify-content:flex-end;padding:14px 18px 0;background:#FCF4EC}
+.gym-detail-close{border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--taupe);padding:8px 13px;font-size:10px;font-weight:700;letter-spacing:.06em;cursor:pointer}
+.gym-detail-close:hover{background:var(--sage);color:#fff}
+.gym-hero{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;background:linear-gradient(135deg,#FCF4EC,#fff)}
+.gym-hero-copy{padding:clamp(28px,4.4vw,54px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.gym-hero h2{font-family:var(--sans);font-size:clamp(32px,4vw,48px);line-height:1.08;letter-spacing:-.04em;color:var(--taupe);margin:12px 0}
+.gym-hero h2 em{font-family:var(--serif);color:var(--sage-dark);font-weight:500}
+.gym-hero-copy>p{font-size:14px;color:var(--muted);max-width:540px;margin:0 0 20px}
+.gym-age{display:inline-flex;align-items:center;gap:8px;background:#EAF3ED;color:#52745F;border-radius:999px;padding:8px 14px;font-size:11px;font-weight:700;margin:0 0 22px}
+.gym-hero-photo{min-height:380px}
+.gym-hero-photo img{width:100%;height:100%;min-height:380px;object-fit:cover;object-position:center 56%}
+.gym-info{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.gym-info span{padding:8px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);font-size:10px;font-weight:600}
+.gym-detail-section{padding:54px clamp(22px,4vw,48px)}
+.gym-detail-heading{text-align:center;max-width:700px;margin:0 auto 30px}
+.gym-detail-heading h3{font-family:var(--sans);font-size:clamp(27px,3.3vw,38px);letter-spacing:-.035em;color:var(--taupe);margin:8px 0}
+.gym-detail-heading p{font-size:13px;color:var(--muted);margin:0}
+.gym-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.gym-step{position:relative;min-height:310px;padding:20px 18px 22px;border:1px solid #dfcbb8;border-top:5px solid var(--step-accent);border-radius:20px;background:var(--step-tint);box-shadow:0 10px 28px #60453612;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+.gym-step:hover{transform:translateY(-5px);box-shadow:0 16px 34px #60453620}
+.gym-step:nth-child(1){--step-accent:#8eb59d;--step-tint:#edf5ef;--step-halo:#d7e9dc}
+.gym-step:nth-child(2){--step-accent:#c9a47e;--step-tint:#f7f0e7;--step-halo:#eadac5}
+.gym-step:nth-child(3){--step-accent:#d69a79;--step-tint:#fbf1e9;--step-halo:#f2dfd1}
+.gym-step:nth-child(4){--step-accent:#89aa98;--step-tint:#eff5f0;--step-halo:#d9e8dc}
+.gym-step:nth-child(5){--step-accent:#789784;--step-tint:#eff4ef;--step-halo:#dce9df}
+.gym-step-art{height:124px;width:100%;position:relative;display:grid;place-items:center;margin:0 auto 14px}
+.gym-step-art:before{content:'';position:absolute;width:106px;height:106px;border-radius:50%;background:var(--step-halo)}
+.gym-step-art img{position:relative;z-index:1;width:145px;height:145px;object-fit:contain;filter:drop-shadow(0 7px 5px #60453616)}
+.gym-step-label{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--sage-dark);font-weight:800;margin-bottom:8px}
+.gym-step h4{font-family:var(--serif);font-size:19px;color:var(--taupe);margin:0 0 9px}
+.gym-step p{font-size:11px;color:var(--muted);line-height:1.55;margin:0}
+.gym-step-note{margin-top:auto;padding-top:15px;display:flex;align-items:center;gap:8px;color:var(--sage-dark);font-size:9px;font-weight:700;letter-spacing:.04em;width:100%}
+.gym-step-note:before{content:'';height:1px;background:#dfcbb8;flex:1}
+.gym-age-panel{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;margin:0 clamp(22px,4vw,48px) 42px;padding:24px 28px;border-radius:18px;background:#EAF3ED}
+.gym-age-panel h3{font-family:var(--serif);font-size:23px;color:var(--taupe);margin:0 0 6px}
+.gym-age-panel p{font-size:12px;color:var(--muted);margin:0;max-width:680px}
+.gym-practical{margin-top:13px;padding-top:12px;border-top:1px solid rgba(113,143,125,.24)}
+.gym-practical strong{display:block;color:var(--taupe);font-size:11px;margin-bottom:4px}
+.gym-photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gym-photo-grid img{height:260px;border-radius:14px;object-fit:cover;object-position:center 45%}
+.gym-end-cta{padding:28px;text-align:center;background:#FCF4EC}
+.gym-end-cta p{font-size:13px;color:var(--muted);margin:0 0 13px}
 
 .extra-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .extra-card{border:1px solid var(--line);padding:24px;border-radius:18px;overflow:hidden}
@@ -199,6 +289,9 @@ section{padding:88px 0}
 .bu-art:before{content:'BU';position:absolute;top:18px;left:22px;font:700 10px var(--sans);letter-spacing:.22em;color:#718F7D}
 .bu-art .bu-portrait{display:block;width:min(78%,330px);height:300px;object-fit:contain;position:relative;z-index:1;margin:auto}
 .bu-art small{position:relative;z-index:2;color:#604536;background:#fff;padding:8px 16px;border-radius:999px;margin-top:12px;font-size:10px}
+.bu-art.has-feature-image{padding:10px;background:#fff}
+.bu-art.has-feature-image:before,.bu-art.has-feature-image small{display:none}
+.bu-art.has-feature-image .bu-portrait{width:100%;max-width:420px;height:auto;max-height:560px;object-fit:contain}
 
 .story-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .story-card{border:1px solid var(--line);padding:22px;border-radius:18px}
@@ -210,6 +303,7 @@ section{padding:88px 0}
 .editorial-photo span{font-family:var(--serif);font-size:24px;color:var(--taupe)}
 
 .babygym-brand{display:block;width:min(300px,85%);height:auto;max-height:260px;object-fit:contain;background:#FCF4EC;padding:8px;margin:20px auto;border-radius:8px}
+.experiences-intro-photo{display:block;width:min(560px,100%);height:clamp(210px,26vw,330px);object-fit:cover;object-position:center 52%;margin:0 auto 24px;border-radius:18px;box-shadow:0 14px 38px rgba(73,55,45,.1)}
 .brand-logo-paper{border-radius:50%;width:104px;height:104px;object-fit:cover;object-position:center;margin:0 0 16px}
 
 .footer{padding:54px 0 24px;border-top:1px solid var(--line);background:#fff}
@@ -254,6 +348,8 @@ section{padding:88px 0}
 @media(max-width:900px){
  .hero-grid{grid-template-columns:1fr;gap:32px}.hero-visual img{height:430px}.image-tag{left:12px}
  .experience-grid{grid-template-columns:repeat(2,1fr)}.events-grid{grid-template-columns:1fr}
+ .why-grid{grid-template-columns:1fr}
+ .gym-hero{grid-template-columns:1fr}.gym-hero-photo{order:-1;height:360px;min-height:0}.gym-hero-photo img{height:360px;min-height:0}.gym-steps{grid-template-columns:repeat(3,1fr)}
  .booking-shell{grid-template-columns:1fr}.booking-aside{border-right:0;border-bottom:1px solid var(--line)}
  .booking-aside img{display:none}.voucher,.location-grid,.bu-profile,.editorial{grid-template-columns:1fr}
 }
@@ -261,16 +357,17 @@ section{padding:88px 0}
  .wrap{width:min(100% - 30px,1160px)}.announcement{font-size:9px}
  .nav{height:68px}.brand-name{font-size:21px}.brand small{font-size:7px;letter-spacing:.16em}
  .nav-actions>.btn{padding:9px 11px;font-size:9px}
- .navlinks{top:68px;left:0;right:0;min-width:100%}
+ .navlinks{top:68px;left:0;right:0;min-width:100%;max-height:calc(100vh - 84px);max-height:calc(100dvh - 84px)}
  .hero{padding:28px 0 48px}h1{font-size:45px}.hero-visual img{height:350px}
  section{padding:65px 0}.trust-grid strong{font-size:16px}.trust-grid span{font-size:8px}
- .experience-grid{grid-template-columns:1fr}.exp-card img{height:230px}
+ .experience-grid{grid-template-columns:1fr}.exp-visual{height:230px}
  .detail-panel.active{grid-template-columns:1fr}.detail-panel img{height:210px}
  .benefit-grid{grid-template-columns:1fr 1fr;gap:20px}
  .event-card{grid-template-columns:1fr}.event-card img{height:190px;min-height:190px}
  .booking-aside,.booking-form{padding:25px 20px}.form-grid,.voucher-form{grid-template-columns:1fr}
  .field.full{grid-column:auto}.voucher-art{padding:14px}
  .story-strip,.extra-grid{grid-template-columns:1fr}
+ .gym-detail-toolbar{padding:12px 12px 0}.gym-hero-photo{height:260px}.gym-hero-photo img{height:260px}.gym-steps{grid-template-columns:repeat(5,minmax(230px,1fr));overflow-x:auto;padding:0 0 12px;scroll-snap-type:x mandatory}.gym-step{scroll-snap-align:start}.gym-detail-section{padding:40px 16px}.gym-age-panel{grid-template-columns:1fr;gap:16px;margin:0 16px 30px;padding:20px}.gym-photo-grid{grid-template-columns:1fr}.gym-photo-grid img{height:280px}
  .footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}
  .copyright{display:block;line-height:2}
  .bu-welcome{align-items:flex-start}.bu-profile{padding:22px}
@@ -280,9 +377,39 @@ section{padding:88px 0}
  .bu-chat{right:12px;bottom:150px}
  .map-frame{height:300px}
 }
-</style>
+@media(hover:none){.exp-peek{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.exp-card,.exp-visual img,.exp-peek,.gym-step{transition:none}}
+@media(prefers-reduced-motion:reduce){.ribbon-track{animation:none}}
+@media(prefers-reduced-motion:reduce){.moments-track{animation:none}}
+/* Paleta y cambios de sección del preview aprobado */
+:root{--preview-title:#76604F;--preview-green:#71847C}
+h1,h2,.section-head h2,.gym-detail-heading h3{color:var(--preview-title)!important}
+h1 em,h2 em{color:var(--preview-green)!important}
+h3,.benefit h3,.extra-card h3{color:#806B58!important}
+.btn.primary,.btn.dark{background:#71847C!important;border-color:#71847C!important;color:#fff!important;box-shadow:0 8px 20px rgba(80,101,91,.2)}
+.btn.primary:hover,.btn.dark:hover{background:#63776E!important;border-color:#63776E!important}
+.btn.sage{background:#E7EBE8!important;border-color:#ACB2AF!important;color:#5F7168!important}
+.navlinks a[aria-current="page"]{color:#5F7168!important}
+.ribbon-sage{background:#ACB2AF!important;color:#695F58!important}
+.ribbon-cream{background:#FCF7F1!important;color:#9E8E82!important}
+#nosotros,#psicologia,#reservar{background:#F0F1F0!important}
+#experiencias,#club,#bu,#historias,#fundadora,#agenda,#bono,#ubicacion{background:#fff!important}
+#por-que-marea{background:#FCF7F1!important}
+.why-section{background-image:linear-gradient(rgba(252,247,241,.90),rgba(252,247,241,.92)),url('assets/why-marea-babygym-bg.jpg')!important;background-color:#FCF7F1!important}
+#nosotros,#experiencias,#por-que-marea,#psicologia,#club,#reservar,#bono{position:relative;isolation:isolate;overflow:visible!important}
+#nosotros{--incoming-wave:#fff}
+#experiencias{--incoming-wave:#F0F1F0}
+#por-que-marea{--incoming-wave:#fff}
+#psicologia{--incoming-wave:#FCF7F1}
+#club{--incoming-wave:#F0F1F0}
+#reservar{--incoming-wave:#fff}
+#bono{--incoming-wave:#F0F1F0}
+#nosotros::before,#experiencias::before,#por-que-marea::before,#psicologia::before,#club::before,#reservar::before,#bono::before{content:"";position:absolute;z-index:2;pointer-events:none;left:0;right:0;top:-5vw;height:9.7015vw;background-color:var(--incoming-wave);-webkit-mask:url('assets/marea-wave-transition.svg') center/100% 100% no-repeat;mask:url('assets/marea-wave-transition.svg') center/100% 100% no-repeat}
+body.section-navigation main>section.is-active::before{animation:wave-arrive .48s ease-out both}
+@keyframes wave-arrive{from{opacity:.5;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){body.section-navigation main>section.is-active::before{animation:none}}</style>
 </head>
-<body id="top">
+<body id="top" class="section-navigation">
 <div class="announcement">Un espacio para crecer, jugar y sentirnos acompañadas · Palmira, Valle del Cauca</div>
 
 <header>
@@ -318,17 +445,17 @@ section{padding:88px 0}
 </header>
 
 <main>
-<section class="hero" id="inicio">
+<section class="hero is-active" id="inicio">
  <div class="wrap hero-grid">
   <div>
    <div class="eyebrow">Bienvenidos a MAREA</div>
-   <h1>La infancia se descubre <em>jugando.</em></h1>
-   <p class="hero-copy">Un espacio de movimiento, exploración y conexión para bebés. Una tribu para las mamás que creen que la maternidad no debería vivirse sola.</p>
+   <h1>Movimiento para <em>bebés,</em> tribu para <em>mamás</em></h1>
+   <p class="hero-copy">Un espacio para que los bebés descubran el mundo a través del movimiento y las mamás compartan, conecten y crezcan en tribu.</p>
    <div class="hero-buttons">
     <a class="btn primary" href="#experiencias">Descubrir experiencias <span>↗</span></a>
     <a class="btn sage" href="#reservar">Quiero reservar</a>
    </div>
-   <div class="hero-note">Para bebés de 6 meses a 3 años y sus familias · Palmira, Colombia</div>
+   <div class="hero-note">Para bebés de 6 meses a 3 años</div>
    <div class="bu-welcome">
     <div class="bu-avatar" role="img" aria-label="BU, mascota oficial de MAREA"><img src="assets/bu-mascota.jpg" alt="BU, mascota oficial de MAREA"></div>
     <div><strong>¡Hola! Soy BU, tu compañero explorador.</strong><p>Estoy aquí para darte la bienvenida y acompañarte a descubrir MAREA.</p></div>
@@ -339,8 +466,6 @@ section{padding:88px 0}
    <div class="image-tag"><strong>Un lugar para ser.</strong><span>Juego libre, vínculos y pequeños grandes descubrimientos.</span></div>
   </div>
  </div>
-</section>
-
 <div class="trust-strip">
  <div class="wrap trust-grid">
   <div><strong>Juego con intención</strong><span>Explorar y descubrir</span></div>
@@ -348,7 +473,7 @@ section{padding:88px 0}
   <div><strong>Una tribu real</strong><span>Mamás y bebés</span></div>
  </div>
 </div>
-
+</section>
 <section id="nosotros">
  <div class="wrap">
   <div class="section-head">
@@ -357,49 +482,49 @@ section{padding:88px 0}
    <p>En MAREA creemos en el valor de las primeras experiencias, en el movimiento como camino de aprendizaje y en la importancia de crear comunidad alrededor de la maternidad.</p>
   </div>
   <div class="benefit-grid">
-   <div class="benefit"><div class="benefit-icon" aria-label="Exploración">◌</div><h3>Exploración</h3><p>Ambientes que invitan a descubrir texturas, formas, sonidos y posibilidades.</p></div>
-   <div class="benefit"><div class="benefit-icon" aria-label="Movimiento">〰</div><h3>Movimiento</h3><p>Experiencias para acompañar el desarrollo motor a través del juego.</p></div>
-   <div class="benefit"><div class="benefit-icon" aria-label="Vínculo">♡</div><h3>Vínculo</h3><p>Momentos compartidos que fortalecen la conexión entre bebés y cuidadores.</p></div>
-   <div class="benefit"><div class="benefit-icon" aria-label="Comunidad">◉</div><h3>Comunidad</h3><p>Un espacio seguro para conversar, compartir y sentirnos acompañadas.</p></div>
-  </div>
-  <div class="bu-welcome" style="margin:34px auto 0;max-width:560px">
-   <div class="bu-avatar" role="img" aria-label="BU, mascota oficial de MAREA"><img src="assets/bu-mascota.jpg" alt="BU, mascota oficial de MAREA"></div>
-   <div><strong>BU te invita a explorar.</strong><p>En cada experiencia encontrarás nuevas oportunidades para jugar, descubrir y compartir.</p></div>
+   <div class="benefit"><div class="benefit-icon"><img src="assets/beneficio-exploracion.png" alt="Osito explorando con una lupa"></div><h3>Exploración</h3><p>Ambientes que invitan a descubrir texturas, formas, sonidos y posibilidades.</p></div>
+   <div class="benefit"><div class="benefit-icon"><img src="assets/beneficio-movimiento.png" alt="Osito subiendo una escalera"></div><h3>Movimiento</h3><p>Experiencias para acompañar el desarrollo motor a través del juego.</p></div>
+   <div class="benefit"><div class="benefit-icon"><img src="assets/beneficio-vinculo.png" alt="Dos ositos abrazándose"></div><h3>Vínculo</h3><p>Momentos compartidos que fortalecen la conexión entre bebés y cuidadores.</p></div>
+   <div class="benefit"><div class="benefit-icon"><img src="assets/beneficio-comunidad.png" alt="Ositos jugando con bloques en comunidad"></div><h3>Comunidad</h3><p>Un espacio seguro para conversar, compartir y sentirnos acompañadas.</p></div>
   </div>
  </div>
+<div class="brand-ribbons" role="group" aria-label="Jugar, explorar, moverse, descubrir, crecer, compartir, aprender, imaginar, crear, saltar, rodar, bailar, conectar, disfrutar, abrazar, reír, cuidar, acompañar, sonreír y vivir. Bebés, mamás, tribu, vínculo, movimiento, comunidad, juego, cuidado, crianza, cariño, bienestar, conexión, aprendizaje, acompañamiento, confianza, familia, respeto, presencia y alegría.">
+ <div class="ribbon ribbon-sage" aria-hidden="true"><div class="ribbon-track"><div class="ribbon-group"><span>Jugar <b>✳</b></span><span>Explorar <b>✳</b></span><span>Moverse <b>✳</b></span><span>Descubrir <b>✳</b></span><span>Crecer <b>✳</b></span><span>Compartir <b>✳</b></span><span>Aprender <b>✳</b></span><span>Imaginar <b>✳</b></span><span>Crear <b>✳</b></span><span>Saltar <b>✳</b></span><span>Rodar <b>✳</b></span><span>Bailar <b>✳</b></span><span>Conectar <b>✳</b></span><span>Disfrutar <b>✳</b></span><span>Abrazar <b>✳</b></span><span>Reír <b>✳</b></span><span>Cuidar <b>✳</b></span><span>Acompañar <b>✳</b></span><span>Sonreír <b>✳</b></span><span>Vivir <b>✳</b></span></div><div class="ribbon-group"><span>Jugar <b>✳</b></span><span>Explorar <b>✳</b></span><span>Moverse <b>✳</b></span><span>Descubrir <b>✳</b></span><span>Crecer <b>✳</b></span><span>Compartir <b>✳</b></span><span>Aprender <b>✳</b></span><span>Imaginar <b>✳</b></span><span>Crear <b>✳</b></span><span>Saltar <b>✳</b></span><span>Rodar <b>✳</b></span><span>Bailar <b>✳</b></span><span>Conectar <b>✳</b></span><span>Disfrutar <b>✳</b></span><span>Abrazar <b>✳</b></span><span>Reír <b>✳</b></span><span>Cuidar <b>✳</b></span><span>Acompañar <b>✳</b></span><span>Sonreír <b>✳</b></span><span>Vivir <b>✳</b></span></div><div class="ribbon-group"><span>Jugar <b>✳</b></span><span>Explorar <b>✳</b></span><span>Moverse <b>✳</b></span><span>Descubrir <b>✳</b></span><span>Crecer <b>✳</b></span><span>Compartir <b>✳</b></span><span>Aprender <b>✳</b></span><span>Imaginar <b>✳</b></span><span>Crear <b>✳</b></span><span>Saltar <b>✳</b></span><span>Rodar <b>✳</b></span><span>Bailar <b>✳</b></span><span>Conectar <b>✳</b></span><span>Disfrutar <b>✳</b></span><span>Abrazar <b>✳</b></span><span>Reír <b>✳</b></span><span>Cuidar <b>✳</b></span><span>Acompañar <b>✳</b></span><span>Sonreír <b>✳</b></span><span>Vivir <b>✳</b></span></div></div></div>
+ <div class="ribbon ribbon-cream" aria-hidden="true"><div class="ribbon-track"><div class="ribbon-group"><span>Bebés <b>✳</b></span><span>Mamás <b>✳</b></span><span>Tribu <b>✳</b></span><span>Vínculo <b>✳</b></span><span>Movimiento <b>✳</b></span><span>Comunidad <b>✳</b></span><span>Juego <b>✳</b></span><span>Cuidado <b>✳</b></span><span>Crianza <b>✳</b></span><span>Cariño <b>✳</b></span><span>Bienestar <b>✳</b></span><span>Conexión <b>✳</b></span><span>Aprendizaje <b>✳</b></span><span>Acompañamiento <b>✳</b></span><span>Confianza <b>✳</b></span><span>Familia <b>✳</b></span><span>Respeto <b>✳</b></span><span>Presencia <b>✳</b></span><span>Alegría <b>✳</b></span></div><div class="ribbon-group"><span>Bebés <b>✳</b></span><span>Mamás <b>✳</b></span><span>Tribu <b>✳</b></span><span>Vínculo <b>✳</b></span><span>Movimiento <b>✳</b></span><span>Comunidad <b>✳</b></span><span>Juego <b>✳</b></span><span>Cuidado <b>✳</b></span><span>Crianza <b>✳</b></span><span>Cariño <b>✳</b></span><span>Bienestar <b>✳</b></span><span>Conexión <b>✳</b></span><span>Aprendizaje <b>✳</b></span><span>Acompañamiento <b>✳</b></span><span>Confianza <b>✳</b></span><span>Familia <b>✳</b></span><span>Respeto <b>✳</b></span><span>Presencia <b>✳</b></span><span>Alegría <b>✳</b></span></div><div class="ribbon-group"><span>Bebés <b>✳</b></span><span>Mamás <b>✳</b></span><span>Tribu <b>✳</b></span><span>Vínculo <b>✳</b></span><span>Movimiento <b>✳</b></span><span>Comunidad <b>✳</b></span><span>Juego <b>✳</b></span><span>Cuidado <b>✳</b></span><span>Crianza <b>✳</b></span><span>Cariño <b>✳</b></span><span>Bienestar <b>✳</b></span><span>Conexión <b>✳</b></span><span>Aprendizaje <b>✳</b></span><span>Acompañamiento <b>✳</b></span><span>Confianza <b>✳</b></span><span>Familia <b>✳</b></span><span>Respeto <b>✳</b></span><span>Presencia <b>✳</b></span><span>Alegría <b>✳</b></span></div></div></div>
+</div>
 </section>
 
 <section id="experiencias">
  <div class="wrap">
   <div class="section-head">
-   <img class="babygym-brand" src="assets/logo-marea-baby-gym.webp" alt="Logo MAREA Baby Gym">
+   <img class="experiences-intro-photo" src="assets/experiencias-baby-gym.png" alt="Bebés explorando el espacio de Baby Gym Montessori junto a sus familias" fetchpriority="high">
    <div class="eyebrow">Explora MAREA</div>
    <h2>Experiencias para <em>cada momento.</em></h2>
    <p>Elige una experiencia para conocer qué hacemos y encontrar la que mejor acompaña a tu familia.</p>
   </div>
   <div class="experience-grid">
    <article class="exp-card" data-exp="gym" tabindex="0" role="button" aria-label="Ver Baby Gym">
-    <img src="assets/espacio-baby-gym.webp" alt="Bebé jugando y explorando">
+    <div class="exp-visual"><img src="assets/espacio-baby-gym.webp" alt="Bebé jugando y explorando"><span class="exp-peek">Descubre esta experiencia ↗</span></div>
     <div class="exp-body"><div class="eyebrow">Movimiento y desarrollo</div><h3>Baby Gym Montessori</h3><p>Para bebés de 6 meses a 3 años: movimiento, exploración y desarrollo a través del juego.</p><span class="exp-link">Conocer la experiencia ↗</span></div>
    </article>
    <article class="exp-card" data-exp="workshops" tabindex="0" role="button" aria-label="Ver talleres">
-    <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=900&q=85" alt="Actividad compartida en familia">
+    <div class="exp-visual"><img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=900&q=85" alt="Actividad compartida en familia"><span class="exp-peek">Descubre esta experiencia ↗</span></div>
     <div class="exp-body"><div class="eyebrow">Crear y descubrir</div><h3>Talleres</h3><p>Encuentros temáticos y actividades para aprender, crear y disfrutar juntos.</p><span class="exp-link">Conocer los talleres ↗</span></div>
    </article>
    <article class="exp-card" data-exp="moms" tabindex="0" role="button" aria-label="Ver experiencias para mamás">
-    <img src="https://images.unsplash.com/photo-1492721650713-5f6c5e2f5b20?auto=format&fit=crop&w=900&q=85" alt="Momento tranquilo de maternidad">
+    <div class="exp-visual"><img src="https://images.unsplash.com/photo-1492721650713-5f6c5e2f5b20?auto=format&fit=crop&w=900&q=85" alt="Momento tranquilo de maternidad"><span class="exp-peek">Descubre esta experiencia ↗</span></div>
     <div class="exp-body"><div class="eyebrow">Encuentro y bienestar</div><h3>Tribu de mamás</h3><p>Espacios para conversar, respirar, compartir experiencias y construir comunidad.</p><span class="exp-link">Conocer la tribu ↗</span></div>
    </article>
    <article class="exp-card" data-exp="events" tabindex="0" role="button" aria-label="Ver eventos especiales">
-    <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=85" alt="Familia compartiendo una experiencia">
+    <div class="exp-visual"><img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=85" alt="Familia compartiendo una experiencia"><span class="exp-peek">Descubre esta experiencia ↗</span></div>
     <div class="exp-body"><div class="eyebrow">Momentos especiales</div><h3>Eventos</h3><p>Experiencias en alianza con otras marcas: Baby Gym + helado, encuentros de bienestar y propuestas especiales para disfrutar en familia.</p><span class="exp-link">Ver eventos ↗</span></div>
    </article>
    <article class="exp-card" data-exp="store" tabindex="0" role="button" aria-label="Ver Tienda MAREA">
-    <img src="https://images.unsplash.com/photo-1607453998774-d533f65dac99?auto=format&fit=crop&w=900&q=85" alt="Objetos y detalles para regalar">
+    <div class="exp-visual"><img src="https://images.unsplash.com/photo-1607453998774-d533f65dac99?auto=format&fit=crop&w=900&q=85" alt="Objetos y detalles para regalar"><span class="exp-peek">Descubre esta experiencia ↗</span></div>
     <div class="exp-body"><div class="eyebrow">Detalles con intención</div><h3>Tienda MAREA</h3><p>Regalos, kits y pequeños rituales para acompañar momentos importantes.</p><span class="exp-link">Explorar la tienda ↗</span></div>
    </article>
    <article class="exp-card" data-exp="gift" tabindex="0" role="button" aria-label="Ver bonos de regalo">
-    <img src="https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=900&q=85" alt="Regalo preparado con cariño">
+    <div class="exp-visual"><img src="https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=900&q=85" alt="Regalo preparado con cariño"><span class="exp-peek">Descubre esta experiencia ↗</span></div>
     <div class="exp-body"><div class="eyebrow">Regala una experiencia</div><h3>Bonos de regalo</h3><p>Un detalle para esa mamá y ese bebé que merecen un momento para ellos.</p><span class="exp-link">Ver bonos ↗</span></div>
    </article>
   </div>
@@ -407,8 +532,76 @@ section{padding:88px 0}
    <div><img id="detailImage" src="" alt=""></div>
    <div><button class="detail-close" id="detailClose" type="button" aria-label="Cerrar">×</button><div class="eyebrow" id="detailEyebrow">Experiencia MAREA</div><h3 id="detailTitle"></h3><p id="detailText"></p><a class="btn primary" id="detailCta" href="#reservar">Consultar y reservar ↗</a></div>
   </div>
+  <div class="gym-detail" id="gymDetail" aria-hidden="true">
+   <div class="gym-detail-toolbar"><button class="gym-detail-close" id="gymDetailClose" type="button">← Volver a experiencias</button></div>
+   <div class="gym-hero">
+    <div class="gym-hero-copy">
+     <div class="eyebrow">La experiencia principal de MAREA</div>
+     <h2>Baby Gym Montessori: <em>movimiento, juego y descubrimiento.</em></h2>
+     <p>Un espacio preparado para que bebés exploren su cuerpo, sus sentidos y el mundo a través del juego, junto a su familia.</p>
+     <span class="gym-age">Para bebés de 6 meses a 3 años</span>
+     <a class="btn primary" href="#reservar">Quiero reservar Baby Gym <span>↗</span></a>
+     <div class="gym-info"><span>Exploración a su ritmo</span><span>Movimiento y juego</span><span>Un momento para compartir</span></div>
+    </div>
+    <div class="gym-hero-photo"><img src="assets/why-marea-babygym-bg.jpg" alt="Espacio completo de Baby Gym Montessori MAREA, con materiales de movimiento, piscina de pelotas y zona de juego"></div>
+   </div>
+   <div class="gym-detail-section">
+    <div class="gym-detail-heading"><div class="eyebrow">Así vivimos el Baby Gym</div><h3>¿Qué pasa en una sesión?</h3><p>Momentos de exploración y movimiento que acompañan a cada bebé desde el juego y la conexión.</p></div>
+    <div class="gym-steps">
+     <article class="gym-step"><div class="gym-step-art"><img src="assets/bu-bienvenida-preview.png" alt="BU saludando para dar la bienvenida" loading="lazy"></div><span class="gym-step-label">01 · Llegada</span><h4>Bienvenida</h4><p>Un momento tranquilo para llegar, acomodarse y familiarizarse con el espacio.</p><div class="gym-step-note">A su propio ritmo</div></article>
+     <article class="gym-step"><div class="gym-step-art"><img src="assets/bu-movimiento-preview.png" alt="BU explorando una rampa de movimiento" loading="lazy"></div><span class="gym-step-label">02 · Exploración</span><h4>Movimiento libre</h4><p>Exploramos nuevas formas de movernos con materiales preparados para jugar.</p><div class="gym-step-note">Moverse y descubrir</div></article>
+     <article class="gym-step"><div class="gym-step-art"><img src="assets/bu-musica-preview.png" alt="BU bailando al ritmo de la música" loading="lazy"></div><span class="gym-step-label">03 · Ritmo</span><h4>Música y ritmo</h4><p>Propuestas sencillas invitan a escuchar, moverse y participar.</p><div class="gym-step-note">Sonidos para compartir</div></article>
+     <article class="gym-step"><div class="gym-step-art"><img src="assets/bu-sensorial-preview.png" alt="BU explorando objetos sensoriales" loading="lazy"></div><span class="gym-step-label">04 · Curiosidad</span><h4>Juego sensorial</h4><p>Texturas, sonidos y materiales despiertan curiosidad y ganas de descubrir.</p><div class="gym-step-note">Tocar y experimentar</div></article>
+     <article class="gym-step"><div class="gym-step-art"><img src="assets/bu-vinculo-preview.png" alt="BU compartiendo un abrazo con otro osito" loading="lazy"></div><span class="gym-step-label">05 · Tribu</span><h4>Vínculo en familia</h4><p>Las personas cuidadoras acompañan y comparten el juego con su bebé.</p><div class="gym-step-note">Jugar en compañía</div></article>
+    </div>
+   </div>
+   <div class="gym-age-panel"><div><h3>¿Es para mi bebé?</h3><p>Baby Gym está pensado para bebés de 6 meses a 3 años. Las propuestas invitan a explorar a su propio ritmo; escríbenos y te orientamos sobre el grupo adecuado para su etapa.</p><div class="gym-practical"><strong>¿Qué traer?</strong><p>Ropa cómoda y lo esencial de tu bebé. En MAREA les espera un espacio preparado para jugar y explorar.</p></div></div><a class="btn primary" href="#reservar">Consultar horarios y reservar <span>↗</span></a></div>
+   <div class="gym-detail-section">
+    <div class="gym-detail-heading"><div class="eyebrow">Un vistazo al espacio</div><h3>Un mundo pequeño para descubrir</h3><p>Materiales, movimiento y juego sensorial en el ambiente cálido de MAREA.</p></div>
+    <div class="gym-photo-grid"><img src="assets/galeria-juego-en-familia.jpg" alt="Acompañante comparte un momento de juego con su bebé"><img src="assets/galeria-exploracion-pelotas.jpg" alt="Bebé explora la piscina de pelotas"><img src="assets/galeria-baby-gym-montessori.jpg" alt="Niña descubre animales y materiales de juego Montessori"></div>
+   </div>
+   <div class="gym-end-cta"><p>Ven a descubrir el movimiento, el juego y la conexión en familia.</p><a class="btn primary" href="#reservar">Reserva tu experiencia <span>↗</span></a></div>
+  </div>
  </div>
 </section>
+
+<section class="why-section" id="por-que-marea">
+ <div class="wrap">
+  <div class="section-head">
+   <div class="eyebrow">Baby Gym Montessori</div>
+   <h2>¿Por qué elegir <em>MAREA?</em></h2>
+   <p>Lo que tu bebé descubre mientras juega.</p>
+  </div>
+  <div class="why-grid">
+   <div class="why-points">
+    <article class="why-item"><span class="why-icon" aria-hidden="true">↗</span><div><h3>Movimiento con confianza</h3><p>Cada experiencia invita a moverse, explorar el cuerpo y descubrir nuevas habilidades a su propio ritmo.</p></div></article>
+    <article class="why-item"><span class="why-icon" aria-hidden="true">✦</span><div><h3>Aprender jugando</h3><p>Texturas, sonidos y pequeños desafíos despiertan su curiosidad y sus ganas de descubrir.</p></div></article>
+    <article class="why-item"><span class="why-icon" aria-hidden="true">♡</span><div><h3>Vínculos que crecen</h3><p>Compartir estos momentos fortalece la conexión entre bebés y cuidadores, mientras las mamás encuentran una tribu que las acompaña.</p></div></article>
+   </div>
+  </div>
+ </div>
+<div class="moments-gallery" role="region" aria-label="Momentos de juego y exploración en MAREA">
+ <div class="moments-track">
+  <div class="moments-group">
+   <figure class="moments-card"><img src="assets/galeria-juego-alimentos.jpg" alt="Bebé explora alimentos de juguete durante el juego simbólico"></figure>
+   <figure class="moments-card"><img src="assets/galeria-juego-en-familia.jpg" alt="Acompañante comparte un momento de juego sensorial con un bebé"></figure>
+   <figure class="moments-card"><img src="assets/galeria-exploracion-pelotas.jpg" alt="Bebé explora una piscina de pelotas"></figure>
+   <figure class="moments-card"><img src="assets/galeria-baby-gym-montessori.jpg" alt="Niña explora animales de juguete y materiales Montessori"></figure>
+   <figure class="moments-card"><img src="assets/galeria-juego-sensorial.jpg" alt="Bebé disfruta una actividad sensorial de temporada"></figure>
+   <figure class="moments-card"><img src="assets/galeria-momentos-en-tribu.jpg" alt="Niños comparten una experiencia de juego en grupo"></figure>
+  </div>
+  <div class="moments-group" aria-hidden="true">
+   <figure class="moments-card"><img src="assets/galeria-juego-alimentos.jpg" alt=""></figure>
+   <figure class="moments-card"><img src="assets/galeria-juego-en-familia.jpg" alt=""></figure>
+   <figure class="moments-card"><img src="assets/galeria-exploracion-pelotas.jpg" alt=""></figure>
+   <figure class="moments-card"><img src="assets/galeria-baby-gym-montessori.jpg" alt=""></figure>
+   <figure class="moments-card"><img src="assets/galeria-juego-sensorial.jpg" alt=""></figure>
+   <figure class="moments-card"><img src="assets/galeria-momentos-en-tribu.jpg" alt=""></figure>
+  </div>
+ </div>
+</div>
+</section>
+
 
 <section id="psicologia">
  <div class="wrap">
@@ -450,7 +643,7 @@ section{padding:88px 0}
    <p>Tu compañero explorador, anfitrión y guía para descubrir todo lo que sucede en MAREA.</p>
   </div>
   <div class="bu-profile">
-   <div class="bu-art"><img class="bu-portrait" src="assets/bu-mascota.jpg" alt="BU, mascota oficial de MAREA"><small>BU, nuestro compañero explorador.</small></div>
+   <div class="bu-art has-feature-image"><img class="bu-portrait" src="assets/bu-espacio-juego-sin-texto.png" alt="BU explora el espacio de juego de MAREA, acompañado de libros, juguetes y una piscina de pelotas."><small>BU, nuestro compañero explorador.</small></div>
    <div>
     <div class="eyebrow">Conoce a nuestro compañero</div>
     <h2>Pequeñas aventuras, grandes descubrimientos.</h2>
@@ -698,20 +891,69 @@ menuToggle.addEventListener('click', (e) => {
   e.stopPropagation();
   toggleMenu();
 });
-navlinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
 document.addEventListener('click', (e) => {
+  const link = e.target.closest?.('a[href^="#"]');
+  if (link && !e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+    const sectionId = link.getAttribute('href').slice(1);
+    if (sectionId && activateSection(sectionId)) {
+      e.preventDefault();
+      if (navlinks.classList.contains('open')) toggleMenu(false);
+      return;
+    }
+  }
   if (navlinks.classList.contains('open') && !navlinks.contains(e.target) && !menuToggle.contains(e.target)) {
     toggleMenu(false);
   }
 });
 
+/* Navegación por secciones sin recorrer la página completa */
+const mainContent = document.querySelector('main');
+const mainSectionViews = [...mainContent.children].filter(view => view.nodeType === 1);
+const homeSectionIds = new Set(['inicio', 'nosotros', 'experiencias', 'psicologia', 'reservar']);
+function activateSection(sectionId, updateHistory = true) {
+ const target = document.getElementById(sectionId);
+ if (!target || !mainContent.contains(target)) return false;
+ let section = target;
+ while (section.parentElement !== mainContent) {
+  section = section.parentElement;
+  if (!section) return false;
+ }
+ mainSectionViews.forEach(view => {
+  const active = view === section || (section.id === 'inicio' && homeSectionIds.has(view.id));
+  view.classList.toggle('is-active', active);
+  view.setAttribute('aria-hidden', String(!active));
+ });
+ document.querySelectorAll('#navlinks a[href^="#"]').forEach(link => {
+  const current = link.getAttribute('href') === '#' + sectionId;
+  if (current) link.setAttribute('aria-current', 'page');
+  else link.removeAttribute('aria-current');
+ });
+ if (updateHistory && window.location.hash !== '#' + sectionId) {
+  try {
+   history.pushState({sectionId}, '', '#' + sectionId);
+  } catch (error) {
+   // Al abrir el sitio como archivo local, algunos navegadores bloquean pushState.
+   window.location.hash = sectionId;
+  }
+ }
+ window.scrollTo(0, 0);
+ return true;
+}
+function activateSectionFromHash() {
+ let requestedId = '';
+ try { requestedId = decodeURIComponent(window.location.hash.slice(1)); } catch (error) { requestedId = ''; }
+ activateSection(requestedId || 'inicio', false) || activateSection('inicio', false);
+}
+window.addEventListener('popstate', activateSectionFromHash);
+window.addEventListener('hashchange', activateSectionFromHash);
+activateSectionFromHash();
 /* Botón volver al inicio */
 const backToTop = document.getElementById('backToTop');
 window.addEventListener('scroll', () => {
   backToTop.classList.toggle('show', window.scrollY > 360);
 }, { passive: true });
 backToTop.addEventListener('click', () => {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  activateSection('inicio');
 });
 
 /* Tarjetas de experiencias */
@@ -724,8 +966,18 @@ const expData = {
  gift:{eyebrow:'Regala una experiencia',title:'Bonos de regalo',text:'Un regalo pensado para esa mamá especial y su bebé. Puedes elegir una experiencia o consultar por un valor personalizado y preparar una dedicatoria.',img:'https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=900&q=85',cta:'Ir a bonos de regalo',href:'#bono'}
 };
 const panel = document.getElementById('detailPanel');
+const gymDetail = document.getElementById('gymDetail');
 document.querySelectorAll('.exp-card').forEach(card => {
  const open = () => {
+  if (card.dataset.exp === 'gym') {
+   panel.classList.remove('active');
+   gymDetail.classList.add('active');
+   gymDetail.setAttribute('aria-hidden', 'false');
+   gymDetail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+   return;
+  }
+  gymDetail.classList.remove('active');
+  gymDetail.setAttribute('aria-hidden', 'true');
   const d = expData[card.dataset.exp]; if (!d) return;
   document.getElementById('detailImage').src = d.img;
   document.getElementById('detailImage').alt = d.title;
@@ -742,6 +994,11 @@ document.querySelectorAll('.exp-card').forEach(card => {
  card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
 });
 document.getElementById('detailClose').addEventListener('click', () => panel.classList.remove('active'));
+document.getElementById('gymDetailClose').addEventListener('click', () => {
+ gymDetail.classList.remove('active');
+ gymDetail.setAttribute('aria-hidden', 'true');
+ document.getElementById('experiencias').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
 
 /* Formulario de reservas */
 const dateInput = document.getElementById('bookingDate');
@@ -827,3 +1084,4 @@ document.getElementById('buChatForm').addEventListener('submit', e => {
 </script>
 </body>
 </html>
+
