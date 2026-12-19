@@ -440,20 +440,20 @@ body.section-navigation main>section.is-active::before{animation:wave-arrive .48
 @keyframes wave-arrive{from{opacity:.5;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){body.section-navigation main>section.is-active::before{animation:none}}/* Separadores suaves para las cintas */
 .ribbon-group b{font-size:9px!important;line-height:1;color:#9E8E82!important;font-weight:400}
-.ribbon-cream .ribbon-group b{color:#ACB2AF!important}/* Olas en cada cambio de sección */
-#inicio{--section-wave-color:#fff;background:#fff!important}
-#nosotros{--section-wave-color:#F0F1F0;background:#F0F1F0!important}
-#experiencias{--section-wave-color:#fff;background:#fff!important}
-#por-que-marea{--section-wave-color:#FCF7F1;background-color:#FCF7F1!important}
-#psicologia{--section-wave-color:#F0F1F0;background:#F0F1F0!important}
-#club{--section-wave-color:#fff;background:#fff!important}
-#bu{--section-wave-color:#FCF7F1;background:#FCF7F1!important}
-#historias{--section-wave-color:#fff;background:#fff!important}
-#fundadora{--section-wave-color:#F0F1F0;background:#F0F1F0!important}
-#agenda{--section-wave-color:#fff;background:#fff!important}
-#reservar{--section-wave-color:#F0F1F0;background:#F0F1F0!important}
-#bono{--section-wave-color:#fff;background:#fff!important}
-#ubicacion{--section-wave-color:#FCF7F1;background:#FCF7F1!important}
+.ribbon-cream .ribbon-group b{color:#ACB2AF!important}/* Olas en cada cambio de sección (color de la sección anterior para crear la curva) */
+#inicio{--incoming-wave:#fff;background:#fff!important}
+#nosotros{--incoming-wave:#fff;background:#F0F1F0!important}
+#experiencias{--incoming-wave:#F0F1F0;background:#fff!important}
+#por-que-marea{--incoming-wave:#fff;background-color:#FCF7F1!important}
+#psicologia{--incoming-wave:#FCF7F1;background:#F0F1F0!important}
+#club{--incoming-wave:#F0F1F0;background:#fff!important}
+#bu{--incoming-wave:#fff;background:#FCF7F1!important}
+#historias{--incoming-wave:#FCF7F1;background:#fff!important}
+#fundadora{--incoming-wave:#fff;background:#F0F1F0!important}
+#agenda{--incoming-wave:#F0F1F0;background:#fff!important}
+#reservar{--incoming-wave:#fff;background:#F0F1F0!important}
+#bono{--incoming-wave:#F0F1F0;background:#fff!important}
+#ubicacion{--incoming-wave:#fff;background:#FCF7F1!important}
 body.section-navigation:has(main>#inicio.is-active){background:#fff!important}
 body.section-navigation:has(main>#nosotros.is-active){background:#fff!important}
 body.section-navigation:has(main>#experiencias.is-active){background:#F0F1F0!important}
@@ -468,7 +468,7 @@ body.section-navigation:has(main>#reservar.is-active){background:#fff!important}
 body.section-navigation:has(main>#bono.is-active){background:#F0F1F0!important}
 body.section-navigation:has(main>#ubicacion.is-active){background:#fff!important}
 body.section-navigation main>section:not(#inicio){position:relative;isolation:isolate;overflow:visible!important}
-body.section-navigation main>section:not(#inicio)::before{content:"";position:absolute;z-index:2;pointer-events:none;left:0;right:0;top:-1px;height:clamp(32px,5vw,64px);background-color:var(--section-wave-color);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L1440,0 L1440,28 C1140,78 900,8 600,42 C340,72 160,18 0,36 Z' fill='%23000'/%3E%3C/svg%3E") center top/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L1440,0 L1440,28 C1140,78 900,8 600,42 C340,72 160,18 0,36 Z' fill='%23000'/%3E%3C/svg%3E") center top/100% 100% no-repeat}
+body.section-navigation main>section:not(#inicio)::before{content:"";position:absolute;z-index:2;pointer-events:none;left:0;right:0;top:-1px;height:clamp(32px,5vw,64px);background-color:var(--incoming-wave);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L1440,0 L1440,28 C1140,78 900,8 600,42 C340,72 160,18 0,36 Z' fill='%23000'/%3E%3C/svg%3E") center top/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L1440,0 L1440,28 C1140,78 900,8 600,42 C340,72 160,18 0,36 Z' fill='%23000'/%3E%3C/svg%3E") center top/100% 100% no-repeat}
 </style>
 </head>
 <body id="top" class="section-navigation">
