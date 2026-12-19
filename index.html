@@ -335,7 +335,7 @@ section{padding:88px 0}
 .back-to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
 .back-to-top:hover{background:var(--soft);color:var(--sage-dark)!important}
 
-.whatsapp-float{position:fixed;right:22px;bottom:98px;z-index:35;width:54px;height:54px;border-radius:50%;background:#25D366;border:2px solid #fff;color:#fff!important;display:grid;place-items:center;box-shadow:0 8px 25px #00000024;transition:transform .2s,background .2s}.whatsapp-float:hover{background:#20ba5a;color:#fff!important;transform:scale(1.06)}.whatsapp-float svg{width:28px;height:28px;display:block}
+.whatsapp-float{position:fixed;right:22px;bottom:98px;z-index:35;width:54px;height:54px;border-radius:50%;background:#71847C;border:2px solid #fff;color:#fff!important;display:grid;place-items:center;box-shadow:0 8px 25px #00000024;transition:transform .2s,background .2s}.whatsapp-float:hover{background:#63776E;color:#fff!important;transform:scale(1.06)}.whatsapp-float svg{width:28px;height:28px;display:block}
 .bu-guide{position:fixed;right:22px;bottom:24px;z-index:36;display:flex;align-items:center;gap:9px;padding:8px 14px 8px 8px;background:#fff;border:1px solid #dfe5e1;border-radius:999px;box-shadow:0 8px 28px #00000012;cursor:pointer;color:var(--ink);font-size:11px;font-weight:800}
 .bu-guide .bu-avatar{width:40px;height:40px}
 
@@ -435,7 +435,7 @@ h3,.benefit h3,.extra-card h3{color:#806B58!important}
 #club{--incoming-wave:#F0F1F0}
 #reservar{--incoming-wave:#fff}
 #bono{--incoming-wave:#F0F1F0}
-#nosotros::before,#experiencias::before,#por-que-marea::before,#psicologia::before,#club::before,#reservar::before,#bono::before{content:"";position:absolute;z-index:2;pointer-events:none;left:0;right:0;top:-5vw;height:9.7015vw;background-color:var(--incoming-wave);-webkit-mask:url('assets/marea-wave-transition.svg') center/100% 100% no-repeat;mask:url('assets/marea-wave-transition.svg') center/100% 100% no-repeat}
+#nosotros::before,#experiencias::before,#por-que-marea::before,#psicologia::before,#club::before,#reservar::before,#bono::before{content:"";position:absolute;z-index:2;pointer-events:none;left:0;right:0;top:-1px;height:clamp(32px,5vw,64px);background-color:var(--incoming-wave);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L1440,0 L1440,28 C1140,78 900,8 600,42 C340,72 160,18 0,36 Z' fill='%23000'/%3E%3C/svg%3E") center top/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L1440,0 L1440,28 C1140,78 900,8 600,42 C340,72 160,18 0,36 Z' fill='%23000'/%3E%3C/svg%3E") center top/100% 100% no-repeat}
 body.section-navigation main>section.is-active::before{animation:wave-arrive .48s ease-out both}
 @keyframes wave-arrive{from{opacity:.5;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){body.section-navigation main>section.is-active::before{animation:none}}/* Separadores suaves para las cintas */
@@ -468,7 +468,7 @@ body.section-navigation:has(main>#reservar.is-active){background:#fff!important}
 body.section-navigation:has(main>#bono.is-active){background:#F0F1F0!important}
 body.section-navigation:has(main>#ubicacion.is-active){background:#fff!important}
 body.section-navigation main>section:not(#inicio){position:relative;isolation:isolate;overflow:visible!important}
-body.section-navigation main>section:not(#inicio)::before{content:"";position:absolute;z-index:2;pointer-events:none;left:0;right:0;top:-5vw;height:9.7015vw;background-color:var(--section-wave-color);-webkit-mask:url('assets/marea-wave-transition.svg') center/100% 100% no-repeat;mask:url('assets/marea-wave-transition.svg') center/100% 100% no-repeat}
+body.section-navigation main>section:not(#inicio)::before{content:"";position:absolute;z-index:2;pointer-events:none;left:0;right:0;top:-1px;height:clamp(32px,5vw,64px);background-color:var(--section-wave-color);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L1440,0 L1440,28 C1140,78 900,8 600,42 C340,72 160,18 0,36 Z' fill='%23000'/%3E%3C/svg%3E") center top/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L1440,0 L1440,28 C1140,78 900,8 600,42 C340,72 160,18 0,36 Z' fill='%23000'/%3E%3C/svg%3E") center top/100% 100% no-repeat}
 </style>
 </head>
 <body id="top" class="section-navigation">
