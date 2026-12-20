@@ -257,6 +257,7 @@ h1,h2,h3{font-weight:800}
 .brand-logo-paper{border-radius:50%;width:104px;height:104px;object-fit:cover;object-position:center;margin:0 0 16px}
 @media(max-width:600px){.whatsapp-float{right:14px;bottom:94px}.bu-guide{bottom:158px}.bu-chat{bottom:210px}.map-frame{height:300px}}
 
+.bu-avatar img{display:block!important;object-fit:cover!important;object-position:center!important;transform:scale(3.2);transform-origin:43% 89%}
 </style>
 </head>
 <body data-page="historias">
@@ -280,7 +281,7 @@ h1,h2,h3{font-weight:800}
    <p class="hero-copy">Un espacio de movimiento, exploración y conexión para bebés. Una tribu para las mamás que creen que la maternidad no debería vivirse sola.</p>
    <div class="hero-buttons"><a class="btn primary" href="experiencias.html" rel="noopener">Descubrir experiencias <span>↗</span></a><a class="btn sage" href="reservas.html" rel="noopener">Quiero reservar</a></div>
    <div class="hero-note">Para bebés de 6 meses a 3 años y sus familias · Palmira, Colombia</div>
-   <div class="bu-welcome"><div class="bu-avatar" role="img" aria-label="BU, mascota oficial de MAREA"><img src="assets/bu-mascota.jpg" alt="BU, mascota oficial de MAREA"></div><div><strong>¡Hola! Soy BU, tu compañero explorador.</strong><p>Estoy aquí para darte la bienvenida y acompañarte a descubrir MAREA.</p></div></div>
+   <div class="bu-welcome"><div class="bu-avatar" role="img" aria-label="BU, mascota oficial de MAREA"><img src="assets/bu-espacio-juego-peluche.png" alt="BU, oso de peluche 3D de MAREA"></div><div><strong>¡Hola! Soy BU, tu compañero explorador.</strong><p>Estoy aquí para darte la bienvenida y acompañarte a descubrir MAREA.</p></div></div>
   </div>
   <div class="hero-visual">
    <img src="assets/espacio-baby-gym.webp" alt="Momento de juego y conexión entre mamá y bebé">
@@ -304,7 +305,7 @@ h1,h2,h3{font-weight:800}
    <div class="benefit"><div class="benefit-icon" aria-label="Vínculo">♡</div><h3>Vínculo</h3><p>Momentos compartidos que fortalecen la conexión entre bebés y cuidadores.</p></div>
    <div class="benefit"><div class="benefit-icon" aria-label="Comunidad">◉</div><h3>Comunidad</h3><p>Un espacio seguro para conversar, compartir y sentirnos acompañadas.</p></div>
   </div>
-  <div class="bu-welcome" style="margin:34px auto 0;max-width:560px"><div class="bu-avatar" role="img" aria-label="BU, mascota oficial de MAREA"><img src="assets/bu-mascota.jpg" alt="BU, mascota oficial de MAREA"></div><div><strong>BU te invita a explorar.</strong><p>En cada experiencia encontrarás nuevas oportunidades para jugar, descubrir y compartir.</p></div></div>
+  <div class="bu-welcome" style="margin:34px auto 0;max-width:560px"><div class="bu-avatar" role="img" aria-label="BU, mascota oficial de MAREA"><img src="assets/bu-espacio-juego-peluche.png" alt="BU, oso de peluche 3D de MAREA"></div><div><strong>BU te invita a explorar.</strong><p>En cada experiencia encontrarás nuevas oportunidades para jugar, descubrir y compartir.</p></div></div>
  </div>
 </section>
 
@@ -326,7 +327,7 @@ h1,h2,h3{font-weight:800}
    </article>
    <article class="exp-card" data-exp="events" tabindex="0" role="button" aria-label="Ver eventos especiales">
     <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=85" alt="Familia compartiendo una experiencia">
-    <div class="exp-body"><div class="eyebrow">Momentos especiales</div><h3>Eventos</h3><p>Experiencias en alianza con otras marcas: Baby Gym + helado, encuentros de bienestar y propuestas especiales para disfrutar en familia.</p><span class="exp-link">Ver eventos ↗</span></div>
+    <div class="exp-body"><div class="eyebrow">Momentos especiales</div><h3>Eventos</h3><p>Experiencias en alianza con otras marcas: Baby Gym y helado, encuentros de bienestar y propuestas especiales para disfrutar en familia.</p><span class="exp-link">Ver eventos ↗</span></div>
    </article>
    <article class="exp-card" data-exp="store" tabindex="0" role="button" aria-label="Ver Tienda MAREA">
     <img src="https://images.unsplash.com/photo-1607453998774-d533f65dac99?auto=format&fit=crop&w=900&q=85" alt="Objetos y detalles para regalar">
@@ -471,9 +472,9 @@ h1,h2,h3{font-weight:800}
 <a class="whatsapp-float" href="https://wa.me/573156689856?text=Hola%20MAREA%2C%20quiero%20informaci%C3%B3n." rel="noopener" aria-label="Escribir a MAREA por WhatsApp">✆</a>
 
 
-<button class="bu-guide" type="button" onclick="openBuChat()" aria-label="Preguntarle a BU"><span class="bu-avatar" role="img" aria-label="BU, mascota oficial de MAREA"><img src="assets/bu-mascota.jpg" alt="BU, mascota oficial de MAREA"></span><span>¿Hablamos? Soy BU</span></button>
+<button class="bu-guide" type="button" onclick="openBuChat()" aria-label="Preguntarle a BU"><span class="bu-avatar" role="img" aria-label="BU, mascota oficial de MAREA"><img src="assets/bu-espacio-juego-peluche.png" alt="BU, oso de peluche 3D de MAREA"></span><span>¿Hablamos? Soy BU</span></button>
 <div class="bu-chat" id="buChat" role="dialog" aria-label="Asistente de MAREA, BU">
- <div class="bu-chat-head"><span class="bu-avatar" role="img" aria-label="BU, mascota oficial de MAREA"><img src="assets/bu-mascota.jpg" alt="BU, mascota oficial de MAREA"></span><div><strong>Pregúntale a BU</strong><small>Guía de MAREA · Respuestas informativas</small></div><button class="bu-chat-close" onclick="closeBuChat()" aria-label="Cerrar">×</button></div>
+ <div class="bu-chat-head"><span class="bu-avatar" role="img" aria-label="BU, mascota oficial de MAREA"><img src="assets/bu-espacio-juego-peluche.png" alt="BU, oso de peluche 3D de MAREA"></span><div><strong>Pregúntale a BU</strong><small>Guía de MAREA · Respuestas informativas</small></div><button class="bu-chat-close" onclick="closeBuChat()" aria-label="Cerrar">×</button></div>
  <div class="bu-chat-body" id="buChatBody"><div class="bu-msg">¡Hola! Soy BU. 🐻 Puedo orientarte sobre Baby Gym, edades, reservas, agenda y cómo llegar. ¿Qué te gustaría descubrir?</div><div class="bu-quick"><button onclick="askBu('¿Desde qué edad pueden asistir?')">Edades</button><button onclick="askBu('¿Cómo reservo?')">Reservas</button><button onclick="askBu('¿Qué actividades tienen?')">Actividades</button><button onclick="askBu('¿Dónde están ubicados?')">Ubicación</button></div></div>
  <form class="bu-chat-input" id="buChatForm"><input id="buQuestion" placeholder="Escribe tu pregunta..." autocomplete="off" aria-label="Escribe tu pregunta"><button type="submit">Enviar</button></form>
 </div>
@@ -592,3 +593,5 @@ document.getElementById('buChatForm').addEventListener('submit',e=>{
 </script>
 </body>
 </html>
+
+

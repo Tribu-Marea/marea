@@ -257,6 +257,24 @@ h1,h2,h3{font-weight:800}
 .brand-logo-paper{border-radius:50%;width:104px;height:104px;object-fit:cover;object-position:center;margin:0 0 16px}
 @media(max-width:600px){.whatsapp-float{right:14px;bottom:94px}.bu-guide{bottom:158px}.bu-chat{bottom:210px}.map-frame{height:300px}}
 
+/* Formulario MAREA: tonos de marca en campos, avisos y listas desplegables */
+.booking-shell{border-color:#E8DED5;background:#FCF7F1}
+.booking-aside{background:#FCF7F1;color:#604536}
+.booking-form{background:#F0F1F0;color:#493D35}
+.booking-form .eyebrow,.booking-form .field label,.booking-aside .eyebrow{color:#71877C}
+.booking-form .field input,.booking-form .field select,.booking-form .field textarea{border:1px solid #D8D1CA;background:#fff;color:#604536;box-shadow:0 1px 2px #493D3508}
+.booking-form .field input::placeholder,.booking-form .field textarea::placeholder{color:#9E8E82;opacity:1}
+.booking-form .field input:focus,.booking-form .field select:focus,.booking-form .field textarea:focus{border-color:#718F7D;box-shadow:0 0 0 3px #718F7D24}
+.field select{appearance:none;-webkit-appearance:none;padding-right:42px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23718F7D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 14px center!important}
+.field select{color-scheme:light;accent-color:#718F7D}
+.field select option{background:#fff;color:#604536}
+.field select option:checked{background:#DDE9E0;color:#493D35}
+.booking-form .form-hint{color:#806B58}
+.booking-form .form-consents{background:#FCF7F1;border-color:#E8DED5}
+.booking-form .form-consents label,.booking-form .form-consents details,.booking-form .form-consents summary{color:#604536}
+.booking-form .form-consents input{accent-color:#718F7D}
+.booking-form .form-result{background:#DDE9E0;border-color:#B9DCC8;color:#52745F}
+.bu-avatar img{display:block!important;object-fit:cover!important;object-position:center!important;transform:scale(3.2);transform-origin:43% 89%}
 </style>
 </head>
 <body data-page="reservar">
@@ -280,7 +298,7 @@ h1,h2,h3{font-weight:800}
    <p class="hero-copy">Un espacio de movimiento, exploración y conexión para bebés. Una tribu para las mamás que creen que la maternidad no debería vivirse sola.</p>
    <div class="hero-buttons"><a class="btn primary" href="experiencias.html" rel="noopener">Descubrir experiencias <span>↗</span></a><a class="btn sage" href="reservas.html" rel="noopener">Quiero reservar</a></div>
    <div class="hero-note">Para bebés de 6 meses a 3 años y sus familias · Palmira, Colombia</div>
-   <div class="bu-welcome"><div class="bu-avatar" role="img" aria-label="BU, mascota oficial de MAREA"><img src="assets/bu-mascota.jpg" alt="BU, mascota oficial de MAREA"></div><div><strong>¡Hola! Soy BU, tu compañero explorador.</strong><p>Estoy aquí para darte la bienvenida y acompañarte a descubrir MAREA.</p></div></div>
+   <div class="bu-welcome"><div class="bu-avatar" role="img" aria-label="BU, mascota oficial de MAREA"><img src="assets/bu-espacio-juego-peluche.png" alt="BU, oso de peluche 3D de MAREA"></div><div><strong>¡Hola! Soy BU, tu compañero explorador.</strong><p>Estoy aquí para darte la bienvenida y acompañarte a descubrir MAREA.</p></div></div>
   </div>
   <div class="hero-visual">
    <img src="assets/espacio-baby-gym.webp" alt="Momento de juego y conexión entre mamá y bebé">
@@ -304,7 +322,7 @@ h1,h2,h3{font-weight:800}
    <div class="benefit"><div class="benefit-icon" aria-label="Vínculo">♡</div><h3>Vínculo</h3><p>Momentos compartidos que fortalecen la conexión entre bebés y cuidadores.</p></div>
    <div class="benefit"><div class="benefit-icon" aria-label="Comunidad">◉</div><h3>Comunidad</h3><p>Un espacio seguro para conversar, compartir y sentirnos acompañadas.</p></div>
   </div>
-  <div class="bu-welcome" style="margin:34px auto 0;max-width:560px"><div class="bu-avatar" role="img" aria-label="BU, mascota oficial de MAREA"><img src="assets/bu-mascota.jpg" alt="BU, mascota oficial de MAREA"></div><div><strong>BU te invita a explorar.</strong><p>En cada experiencia encontrarás nuevas oportunidades para jugar, descubrir y compartir.</p></div></div>
+  <div class="bu-welcome" style="margin:34px auto 0;max-width:560px"><div class="bu-avatar" role="img" aria-label="BU, mascota oficial de MAREA"><img src="assets/bu-espacio-juego-peluche.png" alt="BU, oso de peluche 3D de MAREA"></div><div><strong>BU te invita a explorar.</strong><p>En cada experiencia encontrarás nuevas oportunidades para jugar, descubrir y compartir.</p></div></div>
  </div>
 </section>
 
@@ -326,7 +344,7 @@ h1,h2,h3{font-weight:800}
    </article>
    <article class="exp-card" data-exp="events" tabindex="0" role="button" aria-label="Ver eventos especiales">
     <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=85" alt="Familia compartiendo una experiencia">
-    <div class="exp-body"><div class="eyebrow">Momentos especiales</div><h3>Eventos</h3><p>Experiencias en alianza con otras marcas: Baby Gym + helado, encuentros de bienestar y propuestas especiales para disfrutar en familia.</p><span class="exp-link">Ver eventos ↗</span></div>
+    <div class="exp-body"><div class="eyebrow">Momentos especiales</div><h3>Eventos</h3><p>Experiencias en alianza con otras marcas: Baby Gym y helado, encuentros de bienestar y propuestas especiales para disfrutar en familia.</p><span class="exp-link">Ver eventos ↗</span></div>
    </article>
    <article class="exp-card" data-exp="store" tabindex="0" role="button" aria-label="Ver Tienda MAREA">
     <img src="https://images.unsplash.com/photo-1607453998774-d533f65dac99?auto=format&fit=crop&w=900&q=85" alt="Objetos y detalles para regalar">
@@ -427,7 +445,7 @@ h1,h2,h3{font-weight:800}
      <label><input type="checkbox" id="acceptPrivacy" required><span>Autorizo el tratamiento de los datos personales míos y de mi bebé para gestionar esta solicitud, conforme a la política de privacidad de MAREA. (Obligatorio)</span></label>
      <label><input type="checkbox" id="photoConsent"><span>Autorizo voluntariamente la toma y uso de fotografías o videos de mi bebé según la autorización de imagen de MAREA. (Opcional; no condiciona la participación)</span></label>
     </div>
-    <p class="form-hint">Horarios habituales: 10:30 a. m. – 11:30 a. m. y 2:00 p. m. – 3:00 p. m. La solicitud se enviará por WhatsApp y el cupo se confirma después de validar disponibilidad.</p>
+    <p class="form-hint">Horarios disponibles: de 11:00 a. m. a 5:00 p. m., en turnos de una hora. La solicitud se enviará por WhatsApp y el cupo se confirma después de validar disponibilidad.</p>
     <button class="btn primary" type="submit">Enviar solicitud por WhatsApp ↗</button>
     <div class="form-result" id="bookingResult">Preparando tu solicitud…</div>
    </form>
@@ -471,9 +489,9 @@ h1,h2,h3{font-weight:800}
 <a class="whatsapp-float" href="https://wa.me/573156689856?text=Hola%20MAREA%2C%20quiero%20informaci%C3%B3n." rel="noopener" aria-label="Escribir a MAREA por WhatsApp">✆</a>
 
 
-<button class="bu-guide" type="button" onclick="openBuChat()" aria-label="Preguntarle a BU"><span class="bu-avatar" role="img" aria-label="BU, mascota oficial de MAREA"><img src="assets/bu-mascota.jpg" alt="BU, mascota oficial de MAREA"></span><span>¿Hablamos? Soy BU</span></button>
+<button class="bu-guide" type="button" onclick="openBuChat()" aria-label="Preguntarle a BU"><span class="bu-avatar" role="img" aria-label="BU, mascota oficial de MAREA"><img src="assets/bu-espacio-juego-peluche.png" alt="BU, oso de peluche 3D de MAREA"></span><span>¿Hablamos? Soy BU</span></button>
 <div class="bu-chat" id="buChat" role="dialog" aria-label="Asistente de MAREA, BU">
- <div class="bu-chat-head"><span class="bu-avatar" role="img" aria-label="BU, mascota oficial de MAREA"><img src="assets/bu-mascota.jpg" alt="BU, mascota oficial de MAREA"></span><div><strong>Pregúntale a BU</strong><small>Guía de MAREA · Respuestas informativas</small></div><button class="bu-chat-close" onclick="closeBuChat()" aria-label="Cerrar">×</button></div>
+ <div class="bu-chat-head"><span class="bu-avatar" role="img" aria-label="BU, mascota oficial de MAREA"><img src="assets/bu-espacio-juego-peluche.png" alt="BU, oso de peluche 3D de MAREA"></span><div><strong>Pregúntale a BU</strong><small>Guía de MAREA · Respuestas informativas</small></div><button class="bu-chat-close" onclick="closeBuChat()" aria-label="Cerrar">×</button></div>
  <div class="bu-chat-body" id="buChatBody"><div class="bu-msg">¡Hola! Soy BU. 🐻 Puedo orientarte sobre Baby Gym, edades, reservas, agenda y cómo llegar. ¿Qué te gustaría descubrir?</div><div class="bu-quick"><button onclick="askBu('¿Desde qué edad pueden asistir?')">Edades</button><button onclick="askBu('¿Cómo reservo?')">Reservas</button><button onclick="askBu('¿Qué actividades tienen?')">Actividades</button><button onclick="askBu('¿Dónde están ubicados?')">Ubicación</button></div></div>
  <form class="bu-chat-input" id="buChatForm"><input id="buQuestion" placeholder="Escribe tu pregunta..." autocomplete="off" aria-label="Escribe tu pregunta"><button type="submit">Enviar</button></form>
 </div>
@@ -526,7 +544,7 @@ dateInput.addEventListener('change',()=>{
  if(!dateInput.value){timeSelect.innerHTML='<option value="">Primero elige un día</option>';return;}
  const day=new Date(dateInput.value+'T12:00:00').getDay();
  if(day===0){timeSelect.innerHTML='<option value="">No abrimos los domingos</option>';return;}
- ['10:30 a. m. – 11:30 a. m.','2:00 p. m. – 3:00 p. m.'].forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent=t;timeSelect.appendChild(o);});
+ ['11:00 a. m. – 12:00 p. m.','12:00 m. – 1:00 p. m.','1:00 p. m. – 2:00 p. m.','2:00 p. m. – 3:00 p. m.','3:00 p. m. – 4:00 p. m.','4:00 p. m. – 5:00 p. m.'].forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent=t;timeSelect.appendChild(o);});
 });
 document.getElementById('bookingForm').addEventListener('submit',e=>{
  e.preventDefault();
@@ -568,7 +586,7 @@ function closeBuChat(){document.getElementById('buChat').classList.remove('open'
 const buAnswers=[
  {keys:['edad','mes','año','cuantos','cuántos'],answer:'En Baby Gym Montessori recibimos bebés de 6 meses a 3 años. 🤎 Si me cuentas la edad de tu peque, el equipo de MAREA puede orientarte sobre el grupo adecuado.'},
  {keys:['reserva','reserv','cupo','inscrib','agendar'],answer:'¡Qué emoción que quieras venir! Puedes completar el formulario de reserva de esta página. La solicitud se envía por WhatsApp y el equipo confirma disponibilidad; no queda reservada automáticamente.'},
- {keys:['horario','hora','abren','atienden'],answer:'Los horarios habituales que tenemos publicados son de lunes a sábado, de 10:30 a. m. a 11:30 a. m. y de 2:00 p. m. a 3:00 p. m. Confirma siempre la disponibilidad con el equipo.'},
+ {keys:['horario','hora','abren','atienden'],answer:'Los horarios disponibles son de lunes a sábado, en turnos de una hora entre 11:00 a. m. y 5:00 p. m. Confirma siempre la disponibilidad con el equipo.'},
  {keys:['actividad','taller','evento','agenda','baby gym','montessori'],answer:'En MAREA encontrarás Baby Gym Montessori, talleres y eventos para bebés, experiencias para mamá, encuentros de tribu y actividades en alianza. Revisa la agenda o escríbenos para conocer la programación vigente.'},
  {keys:['ubicación','ubicacion','dirección','direccion','donde','dónde','llegar'],answer:'Estamos en Palmira, Valle del Cauca. La dirección exacta se comparte por WhatsApp para orientarte antes de tu visita.'},
  {keys:['psicolog','terapia','pareja','crianza'],answer:'También contamos con servicios de psicología, terapia de pareja y orientación familiar. Para cuidar tu privacidad, estas consultas se atienden por un canal independiente. Puedes solicitar información directamente al equipo.'},
@@ -592,3 +610,8 @@ document.getElementById('buChatForm').addEventListener('submit',e=>{
 </script>
 </body>
 </html>
+
+
+
+
+
