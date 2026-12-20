@@ -470,47 +470,6 @@ body.section-navigation:has(main>#bono.is-active){background:#fff!important}
 body.section-navigation:has(main>#ubicacion.is-active){background:#FCF7F1!important}
 body.section-navigation main>section:not(#inicio){position:relative;isolation:isolate;overflow:visible!important}
 body.section-navigation main>section:not(#inicio)::before{content:"";position:absolute;z-index:2;pointer-events:none;left:0;right:0;top:0;height:clamp(32px,5vw,64px);background-color:var(--incoming-wave);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L1440,0 L1440,28 C1140,78 900,8 600,42 C340,72 160,18 0,36 Z' fill='%23000'/%3E%3C/svg%3E") center top/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L1440,0 L1440,28 C1140,78 900,8 600,42 C340,72 160,18 0,36 Z' fill='%23000'/%3E%3C/svg%3E") center top/100% 100% no-repeat}
-
-/* Expansión inline de experiencias sin saltar al final */
-.experience-grid{align-items:start}
-.exp-inline-panel{display:none;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.55;cursor:default}
-.exp-card.is-expanded .exp-inline-panel{display:block;animation:inline-expand .26s ease both}
-@keyframes inline-expand{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
-.exp-inline-panel img{width:100%;height:165px;object-fit:cover;border-radius:12px;margin-bottom:12px}
-.exp-inline-panel h4{font-family:var(--serif);font-size:19px;color:var(--taupe);margin:4px 0 6px}
-.exp-inline-panel p{margin:0 0 12px;font-size:12px;color:var(--muted)}
-.exp-inline-steps{display:grid;gap:8px;margin:10px 0 14px;padding:12px;background:#FCF4EC;border-radius:12px}
-.exp-inline-step{font-size:11px;color:var(--ink)}
-.exp-inline-step strong{color:var(--sage-dark)}
-.exp-inline-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.exp-inline-close{border:1px solid var(--line);background:#fff;color:var(--taupe);border-radius:999px;padding:6px 11px;font-size:10px;font-weight:700;cursor:pointer}
-.exp-inline-close:hover{background:var(--soft)}
-
-
-.exp-card.is-expanded{cursor:default;transform:none}
-.exp-card.is-expanded .exp-visual,
-.exp-card.is-expanded .exp-body > .eyebrow,
-.exp-card.is-expanded .exp-body > h3,
-.exp-card.is-expanded .exp-body > p,
-.exp-card.is-expanded .exp-body > .exp-link{display:none}
-.exp-card.is-expanded .exp-inline-panel{display:block;margin-top:0;padding-top:0;border-top:0;animation:inline-expand .26s ease both}
-.exp-inline-panel .gym-hero{grid-template-columns:1fr;border-radius:14px;margin-bottom:16px}
-.exp-inline-panel .gym-hero-photo{min-height:220px}
-.exp-inline-panel .gym-hero-photo img{min-height:220px;height:220px}
-.exp-inline-panel .gym-detail-section{padding:24px 8px}
-.exp-inline-panel .gym-steps{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.exp-inline-panel .gym-step{min-height:240px;padding:14px}
-.exp-inline-panel .gym-step-art{height:92px}
-.exp-inline-panel .gym-step-art img{width:105px;height:105px}
-.exp-inline-panel .gym-age-panel{grid-template-columns:1fr;margin:0 0 18px;padding:18px}
-.exp-inline-panel .gym-photo-grid{grid-template-columns:repeat(3,1fr);gap:10px}
-.exp-inline-panel .gym-photo-grid img{height:130px}
-.exp-inline-panel .gym-end-cta{padding:16px;border-radius:12px;margin-bottom:14px}
-@media(max-width:600px){
- .exp-inline-panel .gym-photo-grid{grid-template-columns:1fr}
- .exp-inline-panel .gym-photo-grid img{height:190px}
-}
-
 </style>
 </head>
 <body id="top" class="section-navigation">
@@ -610,7 +569,7 @@ body.section-navigation main>section:not(#inicio)::before{content:"";position:ab
      <button class="workshop-carousel-control next" type="button" aria-label="Foto siguiente">›</button>
      <span class="workshop-carousel-count" aria-live="polite">1 / 3</span>
     </div>
-    <div class="exp-body"><div class="eyebrow">Movimiento y desarrollo</div><h3>Baby Gym Montessori</h3><p>Para bebés de 6 meses a 3 años: movimiento, exploración y desarrollo a través del juego.</p><span class="exp-link">Conocer la experiencia</span><div class="exp-inline-panel" aria-live="polite"></div></div>
+    <div class="exp-body"><div class="eyebrow">Movimiento y desarrollo</div><h3>Baby Gym Montessori</h3><p>Para bebés de 6 meses a 3 años: movimiento, exploración y desarrollo a través del juego.</p><span class="exp-link">Conocer la experiencia</span></div>
    </article>
    <article class="exp-card" data-exp="workshops" tabindex="0" role="button" aria-label="Ver talleres para bebés">
     <div class="exp-visual workshop-carousel" data-workshop-carousel>
@@ -620,7 +579,7 @@ body.section-navigation main>section:not(#inicio)::before{content:"";position:ab
      <button class="workshop-carousel-control next" type="button" aria-label="Foto siguiente">›</button>
      <span class="workshop-carousel-count" aria-live="polite">1 / 3</span>
     </div>
-    <div class="exp-body"><div class="eyebrow">Crear y descubrir</div><h3>Talleres para bebés</h3><p>Encuentros temáticos y actividades para aprender, crear y disfrutar juntos.</p><span class="exp-link">Conocer los talleres</span><div class="exp-inline-panel" aria-live="polite"></div></div>
+    <div class="exp-body"><div class="eyebrow">Crear y descubrir</div><h3>Talleres para bebés</h3><p>Encuentros temáticos y actividades para aprender, crear y disfrutar juntos.</p><span class="exp-link">Conocer los talleres</span></div>
    </article>
    <article class="exp-card" data-exp="moms" tabindex="0" role="button" aria-label="Ver experiencias para mamás">
     <div class="exp-visual workshop-carousel" data-moms-carousel>
@@ -630,15 +589,15 @@ body.section-navigation main>section:not(#inicio)::before{content:"";position:ab
      <button class="workshop-carousel-control next" type="button" aria-label="Foto siguiente">›</button>
      <span class="workshop-carousel-count" aria-live="polite">1 / 3</span>
     </div>
-    <div class="exp-body"><div class="eyebrow">Encuentro y bienestar</div><h3>Experiencias para mamás</h3><p>Espacios para conversar, respirar, compartir experiencias y construir comunidad.</p><span class="exp-link">Conocer las experiencias</span><div class="exp-inline-panel" aria-live="polite"></div></div>
+    <div class="exp-body"><div class="eyebrow">Encuentro y bienestar</div><h3>Experiencias para mamás</h3><p>Espacios para conversar, respirar, compartir experiencias y construir comunidad.</p><span class="exp-link">Conocer las experiencias</span></div>
    </article>
    <article class="exp-card" data-exp="virtualtribe" tabindex="0" role="button" aria-label="Conocer la Tribu Virtual MAREA">
     <div class="exp-visual"><img src="assets/tribu-virtual-marea.png" alt="Mamá participa en una conversación virtual con otras mamás de MAREA"><span class="exp-peek">Conversemos desde donde estés</span></div>
-    <div class="exp-body"><div class="eyebrow">Comunidad y acompañamiento</div><h3>Tribu Virtual MAREA</h3><p>Un espacio para conversar sobre nuestros hijos, la maternidad, la sexualidad y el bienestar, compartir experiencias y sentirnos acompañadas.</p><span class="exp-link">Conocer la tribu virtual</span><div class="exp-inline-panel" aria-live="polite"></div></div>
+    <div class="exp-body"><div class="eyebrow">Comunidad y acompañamiento</div><h3>Tribu Virtual MAREA</h3><p>Un espacio para conversar sobre nuestros hijos, la maternidad, la sexualidad y el bienestar, compartir experiencias y sentirnos acompañadas.</p><span class="exp-link">Conocer la tribu virtual</span></div>
    </article>
    <article class="exp-card" data-exp="reading" tabindex="0" role="button" aria-label="Conocer el Club de lectura MAREA">
     <div class="exp-visual"><img src="assets/club-lectura-marea.png" alt="Mamás y bebés comparten una lectura en el Baby Gym MAREA"><span class="exp-peek">Próximamente · Iniciamos en enero</span></div>
-    <div class="exp-body"><div class="eyebrow">Lectura y comunidad</div><h3>Club de lectura MAREA</h3><p>Un club virtual con encuentros presenciales entre mujeres y en el Baby Gym, junto a nuestros bebés.</p><span class="exp-link">Conocer el club</span><div class="exp-inline-panel" aria-live="polite"></div></div>
+    <div class="exp-body"><div class="eyebrow">Lectura y comunidad</div><h3>Club de lectura MAREA</h3><p>Un club virtual con encuentros presenciales entre mujeres y en el Baby Gym, junto a nuestros bebés.</p><span class="exp-link">Conocer el club</span></div>
    </article>
    <article class="exp-card" data-exp="events" tabindex="0" role="button" aria-label="Ver eventos especiales">
     <div class="exp-visual workshop-carousel event-carousel" data-event-carousel>
@@ -648,22 +607,22 @@ body.section-navigation main>section:not(#inicio)::before{content:"";position:ab
      <button class="workshop-carousel-control next" type="button" aria-label="Afiche siguiente">›</button>
      <span class="workshop-carousel-count" aria-live="polite">1 / 2</span>
     </div>
-    <div class="exp-body"><div class="eyebrow">Momentos especiales</div><h3>Eventos</h3><p>Experiencias en alianza con otras marcas: Baby Gym + helado, encuentros de bienestar y propuestas especiales para disfrutar en familia.</p><span class="exp-link">Ver eventos</span><div class="exp-inline-panel" aria-live="polite"></div></div>
+    <div class="exp-body"><div class="eyebrow">Momentos especiales</div><h3>Eventos</h3><p>Experiencias en alianza con otras marcas: Baby Gym + helado, encuentros de bienestar y propuestas especiales para disfrutar en familia.</p><span class="exp-link">Ver eventos</span></div>
    </article>
    <article class="exp-card" data-exp="store" tabindex="0" role="button" aria-label="Ver Tienda MAREA">
     <div class="exp-visual"><img src="assets/tienda-estimulacion-marea.png" alt="Espacio Montessori MAREA con pelotas sensoriales y materiales de estimulación"><span class="exp-peek">Descubre esta experiencia</span></div>
-    <div class="exp-body"><div class="eyebrow">Detalles con intención</div><h3>Tienda MAREA</h3><p>Regalos, kits y pequeños rituales para acompañar momentos importantes.</p><span class="exp-link">Explorar la tienda</span><div class="exp-inline-panel" aria-live="polite"></div></div>
+    <div class="exp-body"><div class="eyebrow">Detalles con intención</div><h3>Tienda MAREA</h3><p>Regalos, kits y pequeños rituales para acompañar momentos importantes.</p><span class="exp-link">Explorar la tienda</span></div>
    </article>
    <article class="exp-card" data-exp="gift" tabindex="0" role="button" aria-label="Ver bonos de regalo">
     <div class="exp-visual"><img src="assets/bonos-regalo-marea-lifestyle.png" alt="Mujer presentando un bono de regalo MAREA en un salón cálido"><span class="exp-peek">Descubre esta experiencia</span></div>
-    <div class="exp-body"><div class="eyebrow">Regala una experiencia</div><h3>Bonos de regalo</h3><p>Un detalle para esa mamá y ese bebé que merecen un momento para ellos.</p><span class="exp-link">Ver bonos</span><div class="exp-inline-panel" aria-live="polite"></div></div>
+    <div class="exp-body"><div class="eyebrow">Regala una experiencia</div><h3>Bonos de regalo</h3><p>Un detalle para esa mamá y ese bebé que merecen un momento para ellos.</p><span class="exp-link">Ver bonos</span></div>
    </article>
   </div>
-  <div class="detail-panel" id="detailPanel" aria-live="polite" style="display:none!important">
+  <div class="detail-panel" id="detailPanel" aria-live="polite">
    <div><img id="detailImage" src="" alt=""></div>
    <div><button class="detail-close" id="detailClose" type="button" aria-label="Cerrar">×</button><div class="eyebrow" id="detailEyebrow">Experiencia MAREA</div><h3 id="detailTitle"></h3><p id="detailText"></p><a class="btn primary" id="detailCta" href="#reservar">Consultar y reservar</a></div>
   </div>
-  <div class="gym-detail" id="gymDetail" aria-hidden="true" style="display:none!important">
+  <div class="gym-detail" id="gymDetail" aria-hidden="true">
    <div class="gym-detail-toolbar"><button class="gym-detail-close" id="gymDetailClose" type="button">← Volver a experiencias</button></div>
    <div class="gym-hero">
     <div class="gym-hero-copy">
@@ -1119,81 +1078,30 @@ const expData = {
 const panel = document.getElementById('detailPanel');
 const gymDetail = document.getElementById('gymDetail');
 document.querySelectorAll('.exp-card').forEach(card => {
- const panelSlot = card.querySelector('.exp-inline-panel');
- const toggleInline = () => {
-  const willExpand = !card.classList.contains('is-expanded');
-  document.querySelectorAll('.exp-card.is-expanded').forEach(other => {
-   if (other !== card) {
-    other.classList.remove('is-expanded');
-    other.setAttribute('aria-expanded', 'false');
-   }
-  });
-  if (!willExpand) {
-   card.classList.remove('is-expanded');
-   card.setAttribute('aria-expanded', 'false');
+ const open = () => {
+  if (card.dataset.exp === 'gym') {
+   panel.classList.remove('active');
+   gymDetail.classList.add('active');
+   gymDetail.setAttribute('aria-hidden', 'false');
+   gymDetail.scrollIntoView({ behavior: 'smooth', block: 'start' });
    return;
   }
-  const key = card.dataset.exp;
-  const d = expData[key];
-  if (!d || !panelSlot) return;
-  if (key === 'gym') {
-   panelSlot.innerHTML = `
-    <div class="gym-hero">
-     <div class="gym-hero-copy">
-      <div class="eyebrow">La experiencia principal de MAREA</div>
-      <h4>Baby Gym Montessori: movimiento, juego y descubrimiento.</h4>
-      <p>Un espacio preparado para que bebés exploren su cuerpo, sus sentidos y el mundo a través del juego, junto a su familia.</p>
-      <span class="gym-age">Para bebés de 6 meses a 3 años</span>
-      <a class="btn primary small" href="#reservar">Quiero reservar Baby Gym</a>
-      <div class="gym-info"><span>Exploración a su ritmo</span><span>Movimiento y juego</span><span>Un momento para compartir</span></div>
-     </div>
-     <div class="gym-hero-photo"><img src="assets/why-marea-babygym-bg.jpg" alt="Espacio completo de Baby Gym Montessori MAREA"></div>
-    </div>
-    <div class="gym-detail-section">
-     <div class="gym-detail-heading"><div class="eyebrow">Así vivimos el Baby Gym</div><h4>¿Qué pasa en una sesión?</h4><p>Momentos de exploración y movimiento que acompañan a cada bebé desde el juego y la conexión.</p></div>
-     <div class="gym-steps">
-      <article class="gym-step"><div class="gym-step-art"><img src="assets/bu-bienvenida-preview.png" alt="BU saludando para dar la bienvenida" loading="lazy"></div><span class="gym-step-label">01 · Llegada</span><h4>Bienvenida</h4><p>Un momento tranquilo para llegar, acomodarse y familiarizarse con el espacio.</p><div class="gym-step-note">A su propio ritmo</div></article>
-      <article class="gym-step"><div class="gym-step-art"><img src="assets/bu-movimiento-preview.png" alt="BU explorando una rampa de movimiento" loading="lazy"></div><span class="gym-step-label">02 · Exploración</span><h4>Movimiento libre</h4><p>Exploramos nuevas formas de movernos con materiales preparados para jugar.</p><div class="gym-step-note">Moverse y descubrir</div></article>
-      <article class="gym-step"><div class="gym-step-art"><img src="assets/bu-musica-preview.png" alt="BU bailando al ritmo de la música" loading="lazy"></div><span class="gym-step-label">03 · Ritmo</span><h4>Música y ritmo</h4><p>Propuestas sencillas invitan a escuchar, moverse y participar.</p><div class="gym-step-note">Sonidos para compartir</div></article>
-      <article class="gym-step"><div class="gym-step-art"><img src="assets/bu-sensorial-preview.png" alt="BU explorando objetos sensoriales" loading="lazy"></div><span class="gym-step-label">04 · Curiosidad</span><h4>Juego sensorial</h4><p>Texturas, sonidos y materiales despiertan curiosidad y ganas de descubrir.</p><div class="gym-step-note">Tocar y experimentar</div></article>
-      <article class="gym-step"><div class="gym-step-art"><img src="assets/bu-vinculo-preview.png" alt="BU compartiendo un abrazo con otro osito" loading="lazy"></div><span class="gym-step-label">05 · Tribu</span><h4>Vínculo en familia</h4><p>Las personas cuidadoras acompañan y comparten el juego con su bebé.</p><div class="gym-step-note">Jugar en compañía</div></article>
-     </div>
-    </div>
-    <div class="gym-age-panel"><div><h4>¿Es para mi bebé?</h4><p>Baby Gym está pensado para bebés de 6 meses a 3 años. Las propuestas invitan a explorar a su propio ritmo; escríbenos y te orientamos sobre el grupo adecuado para su etapa.</p><div class="gym-practical"><strong>¿Qué traer?</strong><p>Ropa cómoda y lo esencial de tu bebé. En MAREA les espera un espacio preparado para jugar y explorar.</p></div></div><a class="btn primary small" href="#reservar">Consultar horarios y reservar</a></div>
-    <div class="gym-detail-section">
-     <div class="gym-detail-heading"><div class="eyebrow">Un vistazo al espacio</div><h4>Un mundo pequeño para descubrir</h4><p>Materiales, movimiento y juego sensorial en el ambiente cálido de MAREA.</p></div>
-     <div class="gym-photo-grid"><img src="assets/galeria-juego-en-familia.jpg" alt="Acompañante comparte un momento de juego con su bebé"><img src="assets/galeria-exploracion-pelotas.jpg" alt="Bebé explora la piscina de pelotas"><img src="assets/galeria-baby-gym-montessori.jpg" alt="Niña descubre animales y materiales de juego Montessori"></div>
-    </div>
-    <div class="gym-end-cta"><p>Ven a descubrir el movimiento, el juego y la conexión en familia.</p><a class="btn primary small" href="#reservar">Reserva tu experiencia</a></div>
-    <div class="exp-inline-actions"><button class="exp-inline-close" type="button">Cerrar</button></div>`;
-  } else {
-   panelSlot.innerHTML = `
-    <img src="${d.img}" alt="${d.title}">
-    <div class="eyebrow">${d.eyebrow}</div>
-    <h4>${d.title}</h4>
-    <p>${d.text}</p>
-    <div class="exp-inline-actions">
-     <a class="btn primary small" href="${d.href}">${d.cta}</a>
-     <button class="exp-inline-close" type="button">Cerrar</button>
-    </div>`;
-  }
-  panelSlot.querySelector('.exp-inline-close')?.addEventListener('click', ev => {
-   ev.stopPropagation();
-   card.classList.remove('is-expanded');
-   card.setAttribute('aria-expanded', 'false');
-  });
-  card.setAttribute('aria-expanded', 'true');
-  card.classList.add('is-expanded');
+  gymDetail.classList.remove('active');
+  gymDetail.setAttribute('aria-hidden', 'true');
+  const d = expData[card.dataset.exp]; if (!d) return;
+  document.getElementById('detailImage').src = d.img;
+  document.getElementById('detailImage').alt = d.title;
+  document.getElementById('detailEyebrow').textContent = d.eyebrow;
+  document.getElementById('detailTitle').textContent = d.title;
+  document.getElementById('detailText').textContent = d.text;
+  const cta = document.getElementById('detailCta');
+  cta.textContent = d.cta;
+  cta.href = d.href;
+  panel.classList.add('active');
+  panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
  };
- card.setAttribute('aria-expanded', 'false');
- card.addEventListener('click', e => {
-  if (e.target.closest('.workshop-carousel-control, .exp-inline-panel a, .exp-inline-close')) return;
-  toggleInline();
- });
- card.addEventListener('keydown', e => {
-  if (e.target !== card) return;
-  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleInline(); }
- });
+ card.addEventListener('click', e => { if (e.target.closest('.workshop-carousel-control')) return; open(); });
+ card.addEventListener('keydown', e => { if (e.target !== card) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
 });
 const workshopSlides = [
  {src:'assets/talleres-bebes-01.jpeg',alt:'Bebé explorando juguetes en el espacio MAREA'},
